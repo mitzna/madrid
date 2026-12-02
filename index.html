@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#b8321f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="מדריד">
-<title>מדריד · האחים מצנע · דצמבר 2026</title>
+<title>מדריד · רז, אסף ושרון · דצמבר 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap" rel="stylesheet">
@@ -258,7 +258,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:12px 0 24px}
 <section id="s-money">
   <h2>קופה</h2>
   <p class="lead">מי שילם על מה — והאפליקציה מחשבת מי חייב למי. משותף לשלושתכם.</p>
-  <div class="card gate"><form class="gateForm form"><b>🔒 אזור האחים</b><span style="font-size:14px;color:var(--muted)">הכניסו את קוד הטיול (פעם אחת בכל טלפון)</span><input placeholder="קוד טיול" autocapitalize="off" autocomplete="off"><button class="go">כניסה</button><div class="status"></div></form></div>
+  <div class="card gate"><form class="gateForm form"><b>🔒 אזור המשפחה</b><span style="font-size:14px;color:var(--muted)">הכניסו את קוד הטיול (פעם אחת בכל טלפון)</span><input placeholder="קוד טיול" autocapitalize="off" autocomplete="off"><button class="go">כניסה</button><div class="status"></div></form></div>
   <div class="gated">
   <div class="me">אני: <span class="seg meSeg"></span></div>
   <div class="card">
@@ -267,7 +267,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:12px 0 24px}
         <input id="expAmt" type="number" inputmode="decimal" step="0.01" min="0" placeholder="€ סכום" required>
         <input id="expWhat" placeholder="על מה? (מונית, טאפאס…)" required maxlength="80">
       </div>
-      <div class="chk"><span>שילם:</span><span class="seg" id="payerSeg"></span></div>
+      <div class="chk"><span>מי שילם:</span><span class="seg" id="payerSeg"></span></div>
       <div class="chk" id="splitBox"><span>מתחלק בין:</span></div>
       <button class="go" id="expGo">➕ הוסף הוצאה</button>
     </form>
@@ -288,7 +288,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:12px 0 24px}
 <section id="s-mem">
   <h2>זכרונות</h2>
   <p class="lead">יומן ערב, המקומות שאהבנו וקיר תמונות — כל אחד מוסיף, כולם רואים.</p>
-  <div class="card gate"><form class="gateForm form"><b>🔒 אזור האחים</b><span style="font-size:14px;color:var(--muted)">הכניסו את קוד הטיול (פעם אחת בכל טלפון)</span><input placeholder="קוד טיול" autocapitalize="off" autocomplete="off"><button class="go">כניסה</button><div class="status"></div></form></div>
+  <div class="card gate"><form class="gateForm form"><b>🔒 אזור המשפחה</b><span style="font-size:14px;color:var(--muted)">הכניסו את קוד הטיול (פעם אחת בכל טלפון)</span><input placeholder="קוד טיול" autocapitalize="off" autocomplete="off"><button class="go">כניסה</button><div class="status"></div></form></div>
   <div class="gated">
   <div class="me">אני: <span class="seg meSeg"></span></div>
 
@@ -449,9 +449,9 @@ const PHRASES = {
   ["Buenas noches","ערב טוב / לילה טוב","בּוּאֶנַס נוֹצֶ׳ס"],
   ["Gracias, muy amable","תודה, נחמד מאוד","גְרַסְיַאס, מוּי אַמַבְּלֶה"],
   ["Por favor","בבקשה","פּוֹר פַבוֹר"],
-  ["Perdón, ¿habla inglés?","סליחה, אתה מדבר אנגלית?","פֶּרְדוֹן, אַבְּלָה אִינְגְלֶס?"],
-  ["No hablo español","אני לא מדבר ספרדית","נוֹ אַבְּלוֹ אֶסְפַּנְיוֹל"],
-  ["Somos tres hermanos de Israel","אנחנו שלושה אחים מישראל","סוֹמוֹס טְרֶס אֶרְמָנוֹס דֶה יִסְרָאֶל"]
+  ["Perdón, ¿habla inglés?","סליחה, מדברים פה אנגלית?","פֶּרְדוֹן, אַבְּלָה אִינְגְלֶס?"],
+  ["No hablo español","אני לא מדבר/ת ספרדית","נוֹ אַבְּלוֹ אֶסְפַּנְיוֹל"],
+  ["Somos tres hermanos de Israel","אנחנו שלושה אחים מישראל — שני אחים ואחות","סוֹמוֹס טְרֶס אֶרְמָנוֹס דֶה יִסְרָאֶל"]
  ],
  "מסעדה":[
   ["Tenemos una reserva a nombre de Raz Mitzna","יש לנו הזמנה על שם רז מצנע","טֶנֶמוֹס אוּנָה רֶסֶרְבָה אָה נוֹמְבְּרֶה דֶה רַז מִיצְנָה"],
@@ -621,7 +621,7 @@ const WORDS=[
  ["Sobremesa","הזמן שיושבים ומדברים אחרי האוכל","סוֹבְּרֶמֶסָה","La mejor parte de la comida es la sobremesa."],
  ["Tapear","לעבור מבר לבר ולאכול טאפאס","טַפֶּאָר","Esta noche vamos a tapear en La Latina."],
  ["Chulo","מגניב (סלנג מדרידאי)","צ׳וּלוֹ","¡Qué chulo es este sitio!"],
- ["Hermanos","אחים","אֶרְמָנוֹס","Somos tres hermanos de viaje."],
+ ["Hermanos","אחים (גם אחים ואחות — בספרדית זו אותה מילה)","אֶרְמָנוֹס","Somos tres hermanos de viaje."],
  ["Brindis","הרמת כוסית","בְּרִינְדִיס","¡Un brindis por los hermanos!"],
  ["Guiri","תייר (בחיבה, קצת בעקיצה)","גִירִי","Hoy somos los guiris del Rastro."],
  ["Merienda","ארוחת ארבע אחה״צ","מֶרְיֶנְדָה","Churros con chocolate para merendar."],
@@ -639,6 +639,7 @@ const WORDS=[
 
 /* ================= SHARED STATE ================= */
 const BROS=["רז","אסף","שרון"];
+const FEM={"שרון":1}; const g=(n,m,f)=>FEM[n]?f:m;
 let ME=null; try{ ME=localStorage.getItem("me"); }catch(_){}
 if(!BROS.includes(ME)) ME=null;
 function renderMe(){
@@ -703,12 +704,12 @@ function renderMoney(){
   EXP.forEach(e=>{ const a=Number(e.amount)||0, sp=(e.split.length?e.split:BROS).filter(x=>BROS.includes(x)); if(!sp.length||!BROS.includes(e.payer)) return;
     total+=a; bal[e.payer]+=a; sp.forEach(x=>bal[x]-=a/sp.length); });
   document.getElementById("total").textContent=fmt(total);
-  document.getElementById("bal").innerHTML=BROS.map(b=>{const v=bal[b];return `<div class="${v>0.005?'pos':v<-0.005?'neg':''}"><span>${b}</span><b>${v>0.005?'+':''}${fmt(v)}</b><small style="font-size:11px;color:var(--muted)">${v>0.005?'מגיע לו':v<-0.005?'חייב':'מאוזן'}</small></div>`}).join("");
+  document.getElementById("bal").innerHTML=BROS.map(b=>{const v=bal[b];return `<div class="${v>0.005?'pos':v<-0.005?'neg':''}"><span>${b}</span><b>${v>0.005?'+':''}${fmt(v)}</b><small style="font-size:11px;color:var(--muted)">${v>0.005?g(b,'מגיע לו','מגיע לה'):v<-0.005?g(b,'חייב','חייבת'):g(b,'מאוזן','מאוזנת')}</small></div>`}).join("");
   const cr=BROS.filter(b=>bal[b]>0.005).map(b=>[b,bal[b]]), db=BROS.filter(b=>bal[b]<-0.005).map(b=>[b,-bal[b]]), out=[];
   cr.sort((a,b)=>b[1]-a[1]); db.sort((a,b)=>b[1]-a[1]);
-  let i=0,j=0; while(i<db.length&&j<cr.length){ const x=Math.min(db[i][1],cr[j][1]); out.push(`<li><b>${db[i][0]}</b> מעביר ל<b>${cr[j][0]}</b> <b style="direction:ltr;display:inline-block">${fmt(x)}</b></li>`); db[i][1]-=x; cr[j][1]-=x; if(db[i][1]<0.005)i++; if(cr[j][1]<0.005)j++; }
+  let i=0,j=0; while(i<db.length&&j<cr.length){ const x=Math.min(db[i][1],cr[j][1]); out.push(`<li><b>${db[i][0]}</b> ${g(db[i][0],'מעביר','מעבירה')} ל<b>${cr[j][0]}</b> <b style="direction:ltr;display:inline-block">${fmt(x)}</b></li>`); db[i][1]-=x; cr[j][1]-=x; if(db[i][1]<0.005)i++; if(cr[j][1]<0.005)j++; }
   document.getElementById("settle").innerHTML=out.join("")||"<li>הכל מאוזן 👌</li>";
-  document.getElementById("expList").innerHTML=EXP.length?EXP.map(e=>`<div class="exp"><div>${esc(e.what)}<small>${esc(e.payer)} שילם · ${esc(e.split.join(", "))} · ${when(e.ts)}</small></div>
+  document.getElementById("expList").innerHTML=EXP.length?EXP.map(e=>`<div class="exp"><div>${esc(e.what)}<small>${esc(e.payer)} ${g(e.payer,'שילם','שילמה')} · ${esc(e.split.join(", "))} · ${when(e.ts)}</small></div>
     <div style="text-align:left"><div class="amt">${fmt(e.amount)}</div><button class="del" data-id="${esc(e.id)}">מחק</button></div></div>`).join(""):'<div class="status">עוד אין הוצאות.</div>';
   document.querySelectorAll("#expList .del").forEach(b=>b.onclick=async()=>{ if(b.dataset.c){ b.textContent="מוחק…"; try{await apiPost({action:"delExpense",id:b.dataset.id}); await refresh();}catch(_){b.textContent="שגיאה";} } else { b.dataset.c=1; b.textContent="בטוח? לחץ שוב"; setTimeout(()=>{delete b.dataset.c;b.textContent="מחק"},3000);} });
 }
