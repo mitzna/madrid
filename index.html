@@ -32,7 +32,7 @@ h1{font-family:Fraunces,serif;font-weight:900;font-size:44px;line-height:1;margi
 
 /* tabs */
 nav{position:fixed;bottom:0;inset-inline:0;background:var(--paper);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20;box-shadow:0 -4px 20px rgba(0,0,0,.05)}
-nav button{flex:1;background:none;border:0;font:inherit;font-size:11px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;cursor:pointer;border-radius:10px}
+nav button{flex:1;background:none;border:0;font:inherit;font-size:13px;min-height:44px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;cursor:pointer;border-radius:10px}
 nav button .i{font-size:22px;line-height:1}
 nav button.on{color:var(--red);font-weight:700;background:#f8e9e4}
 section{display:none;padding:20px 0}
@@ -177,18 +177,25 @@ blockquote{border-inline-start:4px solid var(--gold);background:#fff6e6;padding:
 .wod .spk{background:var(--gold);color:var(--ink)}
 .sub-h{font-size:18px;margin:20px 0 8px}
 
-.pl{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.pl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
 .pl:last-child{border:0}
 .pl .ic{font-size:26px;line-height:1}
 .pl h5{font-size:16px;margin:0}
 .pl p{font-size:14px;color:#4a3b2f;margin:2px 0}
 .pl small{color:var(--muted);font-size:12px}
-.pl .rt{font-size:20px}
+.pl .rt{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:#f3e6d6;color:var(--red-d)}
+.pl .rt.fire{background:var(--red);color:#fff}
 .pl .acts{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
 .rate3{display:flex;gap:8px}
 .rate3 button{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 4px;font:inherit;font-size:15px;cursor:pointer;min-height:44px}
 .rate3 button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .geo{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.acts2{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:12px}
+.act{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:11px 10px;font-size:14px;font-weight:700;text-decoration:none;min-height:44px;transition:transform .08s}
+.act:active{transform:scale(.97)}
+.act.primary{background:var(--red);color:#fff}
+.act.tonal{background:#f8e4dc;color:var(--red-d)}
+.act span{direction:auto}
 footer{color:var(--muted);font-size:12px;text-align:center;padding:12px 0 24px}
 </style>
 </head>
@@ -223,16 +230,16 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:12px 0 24px}
     <div class="lang">ESPAÑOL</div>
     <p>Limehome Madrid<br>Calle del Príncipe, 11<br>28012 Madrid</p>
     <div class="btns">
-      <button class="btn p" onclick="say('Por favor, lléveme a la Calle del Príncipe, número once. Cerca de la Plaza de Santa Ana.')">🔊 להשמיע לנהג</button>
-      <button class="btn" onclick="taxi()">🚕 מסך מלא</button>
+      <button class="btn p" onclick="say('Por favor, lléveme a la Calle del Príncipe, número once. Cerca de la Plaza de Santa Ana.')">להשמיע לנהג</button>
+      <button class="btn" onclick="taxi()">מסך מלא</button>
     </div>
     <hr>
     <div class="lang">ENGLISH</div>
     <p>Limehome Madrid<br>11 Príncipe Street<br>28012 Madrid, Spain</p>
     <div class="btns">
-      <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Limehome+Calle+del+Principe+11+Madrid">📍 Google Maps</a>
-      <a class="btn" target="_blank" href="https://maps.apple.com/?q=Calle+del+Principe+11,+Madrid">🗺️ Apple Maps</a>
-      <button class="btn" onclick="copyAddr(this)">📋 העתק</button>
+      <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Limehome+Calle+del+Principe+11+Madrid">Google Maps</a>
+      <a class="btn" target="_blank" href="https://maps.apple.com/?q=Calle+del+Principe+11,+Madrid">Apple Maps</a>
+      <button class="btn" onclick="copyAddr(this)">העתק</button>
     </div>
   </div>
   <div class="card">
@@ -248,7 +255,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:12px 0 24px}
   <div class="card">
     <h4 style="margin-bottom:6px">חירום</h4>
     <div class="btns">
-      <a class="btn p" href="tel:112">🚨 112 · חירום</a>
+      <a class="btn p" href="tel:112">112 · חירום</a>
     </div>
   </div>
 </section>
@@ -258,7 +265,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:12px 0 24px}
 <section id="s-money">
   <h2>קופה</h2>
   <p class="lead">מי שילם על מה — והאפליקציה מחשבת מי חייב למי. משותף לשלושתכם.</p>
-  <div class="card gate"><form class="gateForm form"><b>🔒 אזור המשפחה</b><span style="font-size:14px;color:var(--muted)">הכניסו את קוד הטיול (פעם אחת בכל טלפון)</span><input placeholder="קוד טיול" autocapitalize="off" autocomplete="off"><button class="go">כניסה</button><div class="status"></div></form></div>
+  <div class="card gate"><form class="gateForm form"><b>אזור המשפחה</b><span style="font-size:14px;color:var(--muted)">הכניסו את קוד הטיול (פעם אחת בכל טלפון)</span><input placeholder="קוד טיול" autocapitalize="off" autocomplete="off"><button class="go">כניסה</button><div class="status"></div></form></div>
   <div class="gated">
   <div class="me">אני: <span class="seg meSeg"></span></div>
   <div class="card">
@@ -269,7 +276,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:12px 0 24px}
       </div>
       <div class="chk"><span>מי שילם:</span><span class="seg" id="payerSeg"></span></div>
       <div class="chk" id="splitBox"><span>מתחלק בין:</span></div>
-      <button class="go" id="expGo">➕ הוסף הוצאה</button>
+      <button class="go" id="expGo">הוסף הוצאה</button>
     </form>
   </div>
   <div class="status" id="moneyStatus"></div>
@@ -288,11 +295,11 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:12px 0 24px}
 <section id="s-mem">
   <h2>זכרונות</h2>
   <p class="lead">יומן ערב, המקומות שאהבנו וקיר תמונות — כל אחד מוסיף, כולם רואים.</p>
-  <div class="card gate"><form class="gateForm form"><b>🔒 אזור המשפחה</b><span style="font-size:14px;color:var(--muted)">הכניסו את קוד הטיול (פעם אחת בכל טלפון)</span><input placeholder="קוד טיול" autocapitalize="off" autocomplete="off"><button class="go">כניסה</button><div class="status"></div></form></div>
+  <div class="card gate"><form class="gateForm form"><b>אזור המשפחה</b><span style="font-size:14px;color:var(--muted)">הכניסו את קוד הטיול (פעם אחת בכל טלפון)</span><input placeholder="קוד טיול" autocapitalize="off" autocomplete="off"><button class="go">כניסה</button><div class="status"></div></form></div>
   <div class="gated">
   <div class="me">אני: <span class="seg meSeg"></span></div>
 
-  <h3 class="sub-h">📝 יומן ערב</h3>
+  <h3 class="sub-h">יומן ערב</h3>
   <div class="card">
     <form class="form" id="jForm">
       <select id="jDay"></select>
@@ -304,29 +311,29 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:12px 0 24px}
   <div id="journal"></div>
 
 
-  <h3 class="sub-h">📍 המקומות שלנו</h3>
+  <h3 class="sub-h">המקומות שלנו</h3>
   <p class="lead" style="margin-bottom:10px">מקום שהיה מגניב? שומרים אותו — לפעם הבאה ולהמלצות.</p>
   <div class="card">
     <form class="form" id="plForm">
       <input id="plName" placeholder="שם המקום (למשל: Casa Labra)" maxlength="80" required>
       <select id="plCat">
-        <option value="food">🍽️ אוכל</option><option value="bar">🍷 בר / וורמוט</option><option value="cafe">☕ קפה / קינוח</option>
-        <option value="sight">🏛️ אטרקציה</option><option value="shop">🛍️ קניות</option><option value="other">✨ אחר</option>
+        <option value="food">אוכל</option><option value="bar">בר / וורמוט</option><option value="cafe">קפה / קינוח</option>
+        <option value="sight">אטרקציה</option><option value="shop">קניות</option><option value="other">אחר</option>
       </select>
       <div class="rate3" id="plRate">
-        <button type="button" data-r="fire" class="on">🔥 חובה</button><button type="button" data-r="good">👍 טוב</button><button type="button" data-r="meh">😐 ככה-ככה</button>
+        <button type="button" data-r="fire" class="on">חובה</button><button type="button" data-r="good">טוב</button><button type="button" data-r="meh">ככה-ככה</button>
       </div>
       <textarea id="plNote" placeholder="מה היה מיוחד? מה להזמין?" maxlength="300" style="min-height:64px"></textarea>
-      <div class="geo"><button type="button" class="btn" id="plGeo">📍 אני פה עכשיו</button><span id="plGeoSt">בלי מיקום — נחפש לפי השם</span></div>
+      <div class="geo"><button type="button" class="btn" id="plGeo">אני פה עכשיו</button><span id="plGeoSt">בלי מיקום — נחפש לפי השם</span></div>
       <button class="go" id="plGo">שמור מקום</button>
     </form>
   </div>
   <div class="status" id="plStatus"></div>
-  <div class="btns" style="margin-bottom:8px"><button class="btn p" id="plCopy">📋 העתק רשימת המלצות</button></div>
+  <div class="btns" style="margin-bottom:8px"><button class="btn p" id="plCopy">העתק רשימת המלצות</button></div>
   <div class="card" id="places"></div>
 
-  <h3 class="sub-h">📸 קיר תמונות</h3>
-  <label class="upl" id="uplBox">📷 הוסף תמונות<input type="file" id="photoIn" accept="image/*" multiple></label>
+  <h3 class="sub-h">קיר תמונות</h3>
+  <label class="upl" id="uplBox">הוסף תמונות<input type="file" id="photoIn" accept="image/*" multiple></label>
   <div class="status" id="pStatus"></div>
   <div class="photos" id="photos"></div>
   </div>
@@ -338,7 +345,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:12px 0 24px}
   <p class="lead">לוחצים על משפט — והטלפון אומר אותו בספרדית.</p>
   <div class="free-say">
     <input id="freeTxt" placeholder="Escribe algo en español…">
-    <button class="spk" onclick="say(document.getElementById('freeTxt').value)">🔊</button>
+    <button class="spk" aria-label="השמע" onclick="say(document.getElementById('freeTxt').value)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></button>
   </div>
   <div class="rate">מהירות:
     <input type="range" id="rate" min="0.5" max="1.2" step="0.1" value="0.85">
@@ -365,22 +372,23 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:12px 0 24px}
 </main>
 
 <nav>
-  <button data-s="plan" class="on"><span class="i">🗓️</span>לו״ז</button>
-  <button data-s="money"><span class="i">💶</span>קופה</button>
-  <button data-s="mem"><span class="i">📸</span>זכרונות</button>
-  <button data-s="talk"><span class="i">🗣️</span>שיחון</button>
-  <button data-s="home"><span class="i">🏠</span>דירה</button>
-  <button data-s="more"><span class="i">✨</span>עוד</button>
+  <button data-s="plan" class="on">לו״ז</button>
+  <button data-s="money">קופה</button>
+  <button data-s="mem">זכרונות</button>
+  <button data-s="talk">שיחון</button>
+  <button data-s="home">דירה</button>
+  <button data-s="more">עוד</button>
 </nav>
 
 <div id="lb" onclick="this.classList.remove('on')"><img id="lbImg" alt=""><div id="lbCap"></div></div>
 <div id="taxi">
-  <button class="btn" onclick="taxi(false)">✕</button>
+  <button class="btn" onclick="taxi(false)">סגור</button>
   <p>Calle del Príncipe, 11<br>28012 Madrid</p>
   <small>Cerca de la Plaza de Santa Ana · Limehome</small>
 </div>
 
 <script>
+const noEmo=s=>String(s??"").replace(/(?:\p{Extended_Pictographic}|[\u{1F1E6}-\u{1F1FF}]|\uFE0F|\u200D)+ ?/gu,"").trim();
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* ================= DATA ================= */
 const HOME = "Calle+del+Principe+11+Madrid";
@@ -388,14 +396,14 @@ const dir = (dest, mode="walking") => `https://www.google.com/maps/dir/?api=1&or
 const map = q => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 
 const DAYS = [
- { date:"2026-12-06", d:"6", w:"א׳", title:"יום ראשון · נחיתה", tag:"חג החוקה 🇪🇸", ev:[
+ { date:"2026-12-06", d:"6", w:"א׳", title:"יום ראשון · נחיתה", tag:"חג החוקה ", ev:[
    {t:"15:05", k:"fly", h:"טיסה UX1302 · Air Europa", where:"נתב״ג טרמינל 3 → Barajas טרמינל 1",
     li:["המראה 16:05 שעון ישראל, נחיתה 20:30 שעון מדריד","כבודה: מזוודה אחת של 23 ק״ג לכל אחד","לנחות, לאסוף מזוודות, לצאת לתור המוניות"]},
    {t:"20:30", k:"fly", h:"נחיתה ומונית לדירה", where:"Limehome, Calle del Príncipe 11",
     li:["מונית רשמית מהטרמינל — תעריף קבוע למרכז","בערך 25–30 דקות נסיעה","צ׳ק-אין דיגיטלי של Limehome — לבדוק את הקוד במייל של רז"],
-    b:[["🧭 מסלול מהשדה", dir("Madrid Barajas Terminal 1","driving")]]},
+    b:[["מסלול מהשדה", dir("Madrid Barajas Terminal 1","driving")]]},
    {t:"22:00", k:"free", h:"ערב ראשון — חופשי", where:"Huertas / Plaza de Santa Ana",
-    li:["מדריד אוכלת מאוחר — אפשר בקלות לתפוס טאפאס ב-22:00","Plaza de Santa Ana נמצאת ממש ליד הדירה","לא לשכוח: הדלקת נר שלישי של חנוכה 🕎"]}
+    li:["מדריד אוכלת מאוחר — אפשר בקלות לתפוס טאפאס ב-22:00","Plaza de Santa Ana נמצאת ממש ליד הדירה","לא לשכוח: הדלקת נר שלישי של חנוכה "]}
  ]},
  { date:"2026-12-07", d:"7", w:"ב׳", title:"יום שני · פראדו", ev:[
    {t:"10:30", k:"food", h:"בראנץ׳ לפני הפראדו", where:"שתי אופציות — מחליטים בבוקר",
@@ -403,37 +411,37 @@ const DAYS = [
     b:[["Zenith", map("Zenith Brunch Calle Valverde 28 Madrid")],["Plenti", map("Plenti Calle Moreto 17 Madrid")]]},
    {t:"12:15", k:"", h:"מוזיאון הפראדו + סיור מודרך באנגלית", where:"Museo del Prado · כניסת Jerónimos",
     li:["להיות בכניסה עד 12:00, כניסה 12:15","סיור מודרך 13:00–14:30, מפגש ב-Mostrador de Educación בלובי Jerónimos","הכרטיסים אצל רז במייל (PDF) — מציגים בנייד. אין החזרים"],
-    b:[["🚶 מסלול", dir("Museo del Prado Puerta de Jeronimos Madrid")]]},
+    b:[["מסלול", dir("Museo del Prado Puerta de Jeronimos Madrid")]]},
    {t:"14:30", k:"free", h:"צהריים ב-Huertas + פארק רטירו", where:"El Retiro — צמוד לפראדו",
     li:["ארוחת צהריים באזור Huertas","טיול ברטירו: האגם, Paseo de la Argentina","Palacio de Cristal סגור לשיפוצים"]},
    {t:"20:30", k:"food", h:"ארוחת ערב · Sala de Despiece", where:"Calle de Alonso Cano 28 · Chamberí",
     li:["הזמנה ל-3 על שם Raz Mitzna","בר-מטבח עם טאפאס יצירתיים לשיתוף","לצאת ב-19:55 במונית (15 דק׳) או 19:45 במטרו (קו 1 מ-Sol ל-Ríos Rosas)","ביטול חינם עד 6.12 ב-20:30, אחר כך 20€ לאדם"],
-    b:[["🚕 מסלול", dir("Sala de Despiece Calle de Alonso Cano 28 Madrid","driving")],["🚇 מטרו", dir("Sala de Despiece Calle de Alonso Cano 28 Madrid","transit")],["☎️ +34 916 354 681","tel:+34916354681"]]}
+    b:[["מסלול", dir("Sala de Despiece Calle de Alonso Cano 28 Madrid","driving")],["מטרו", dir("Sala de Despiece Calle de Alonso Cano 28 Madrid","transit")],["+34 916 354 681","tel:+34916354681"]]}
  ]},
- { date:"2026-12-08", d:"8", w:"ג׳", title:"יום שלישי · ראסטרו ושופינג", tag:"חג Inmaculada 🇪🇸", ev:[
-   {t:"09:30", k:"", h:"שוק הפשפשים El Rastro 🧺", where:"Ribera de Curtidores · La Latina",
-    li:["באים מוקדם — מ-11:30 צפוף מאוד","רבע שעה הליכה דרך Plaza Mayor, או קו 1 מ-Sol ל-Tirso de Molina","⚠️ כייסים: טלפון וארנק בכיס קדמי, תיק סגור"],
-    b:[["🚶 מסלול", dir("Ribera de Curtidores Madrid")]]},
+ { date:"2026-12-08", d:"8", w:"ג׳", title:"יום שלישי · ראסטרו ושופינג", tag:"חג Inmaculada ", ev:[
+   {t:"09:30", k:"", h:"שוק הפשפשים El Rastro ", where:"Ribera de Curtidores · La Latina",
+    li:["באים מוקדם — מ-11:30 צפוף מאוד","רבע שעה הליכה דרך Plaza Mayor, או קו 1 מ-Sol ל-Tirso de Molina","כייסים: טלפון וארנק בכיס קדמי, תיק סגור"],
+    b:[["מסלול", dir("Ribera de Curtidores Madrid")]]},
    {t:"11:00", k:"", h:"שופינג במרכז", where:"Sol → Preciados → Gran Vía",
     li:["Preciados: Zara, Mango, H&M, Fnac, ובקצה El Corte Inglés (10:00–22:00)","Gran Vía: הפלאגשיפים — Zara הגדולה, Primark, Nike","אם נשאר כוח: Fuencarral וצ׳וקה — מותגים ספרדיים קטנים (חלק סגורים בחג)"],
-    b:[["📍 El Corte Inglés Callao", map("El Corte Ingles Callao Madrid")]]},
+    b:[["El Corte Inglés Callao", map("El Corte Ingles Callao Madrid")]]},
    {t:"18:30", k:"food", h:"וורמוט וטאפאס ב-Cava Baja", where:"La Latina",
     li:["סיבוב ב-Plaza de la Paja","וורמוט או קאנייה ברחוב Cava Baja / Calle de Toledo","משם 5 דקות הליכה למסעדה"]},
    {t:"20:00", k:"food", h:"ארוחת ערב · Alto Bardero", where:"Plaza de la Puerta de Moros 4 · La Latina",
-    li:["הזמנה ל-3 על שם Raz Mitzna, באולם","⚠️ השולחן משתחרר 15 דקות אחרי השעה — להגיע בזמן!","מהדירה: 15–20 דק׳ הליכה, לצאת ב-19:35"],
-    b:[["🚶 מסלול", dir("Alto Bardero Plaza de la Puerta de Moros 4 Madrid")],["☎️ +34 911 467 236","tel:+34911467236"]]}
+    li:["הזמנה ל-3 על שם Raz Mitzna, באולם","השולחן משתחרר 15 דקות אחרי השעה — להגיע בזמן!","מהדירה: 15–20 דק׳ הליכה, לצאת ב-19:35"],
+    b:[["מסלול", dir("Alto Bardero Plaza de la Puerta de Moros 4 Madrid")],["+34 911 467 236","tel:+34911467236"]]}
  ]},
  { date:"2026-12-09", d:"9", w:"ד׳", title:"יום רביעי · אוכל, אוכל, אוכל", ev:[
-   {t:"11:00", k:"food", h:"סיור קולינרי — פלפלת 🍷", where:"רובע Las Letras",
+   {t:"11:00", k:"food", h:"סיור קולינרי — פלפלת ", where:"רובע Las Letras",
     li:["כ-3 שעות, 4 תחנות (אחת מהן שוק מקומי)","בכל תחנה 3–4 מנות + משקאות וקינוח — לא לאכול ארוחת בוקר כבדה","נקודת המפגש המדויקת — באישור ההזמנה מפלפלת"],
     b:[["פרטי הסיור","https://pilpelet.co/tour/spanish_cuisine/"]]},
-   {t:"14:00", k:"free", h:"אחר הצהריים פנוי", where:"ראו רעיונות בלשונית ✨",
+   {t:"14:00", k:"free", h:"אחר הצהריים פנוי", where:"ראו רעיונות בלשונית ",
     li:["זמן טוב לארמון המלכותי, ראינה סופיה או מנוחה בדירה","שקיעה במקדש דבוד בערך ב-17:50"]},
    {t:"19:45", k:"food", h:"דרינק לפני (אופציונלי)", where:"Calle Goya / Serrano · Salamanca",
     li:["וורמוט באחד הברים ברחוב Goya","או סיבוב חנויות ב-Serrano"]},
    {t:"21:00", k:"food", h:"ארוחת ערב · Treze", where:"Calle del General Pardiñas 34 · Salamanca",
     li:["הזמנה ל-3 על שם Raz Mitzna","מונית 10 דק׳, או מטרו קו 2 מ-Sol ל-Goya + 7 דק׳ הליכה","לצאת ב-20:30"],
-    b:[["🚕 מסלול", dir("Treze Restaurante Calle del General Pardinas 34 Madrid","driving")],["☎️ +34 915 410 717","tel:+34915410717"]]}
+    b:[["מסלול", dir("Treze Restaurante Calle del General Pardinas 34 Madrid","driving")],["+34 915 410 717","tel:+34915410717"]]}
  ]},
  { date:"2026-12-10", d:"10", w:"ה׳", title:"יום חמישי · חזרה", ev:[
    {t:"05:45", k:"fly", h:"יציאה לשדה", where:"מונית לטרמינל 1",
@@ -489,18 +497,18 @@ const PHRASES = {
 };
 
 const IDEAS = [
- ["🕎","חנוכה במדריד","חנוכה נופל בדיוק על הטיול. להביא חנוכייה קטנה ונרות מהארץ ולהדליק בדירה כל ערב.","כל ערב"],
- ["🎄","שוק חג המולד ב-Plaza Mayor","הדוכנים המסורתיים, אורות, ו-Mercado de San Miguel הצמוד לטאפאס ויין. 10 דקות מהדירה.","ערב ראשון / שלישי"],
- ["🍫","צ׳ורוס ב-Chocolatería San Ginés","מוסד מ-1894 ליד Sol, פתוח כמעט מסביב לשעון. צ׳ורוס עם שוקולד חם אחרי ארוחת ערב.","אחרי כל ארוחת ערב"],
- ["👑","הארמון המלכותי + Almudena","אחד הארמונות הגדולים באירופה. בחגים יש תורים — לקנות כרטיס אונליין.","רביעי אחה״צ"],
- ["🖼️","מוזיאון ראינה סופיה — גרניקה","פיקאסו, דאלי, מירו. בערבים הכניסה בחינם (שעות משתנות — לבדוק באתר).","רביעי אחה״צ"],
- ["🌅","שקיעה במקדש דבוד","מקדש מצרי אמיתי על גבעה עם התצפית הכי יפה על העיר. שקיעה בסביבות 17:50.","שני / רביעי"],
- ["⚽","סיור באצטדיון סנטיאגו ברנבאו","אחרי השיפוץ הגדול — אחד האצטדיונים המרשימים בעולם. 15 דק׳ מטרו מ-Sol.","רביעי אחה״צ"],
- ["💃","הופעת פלמנקו","Corral de la Morería (הכי ותיק), או Cardamomo ליד הדירה. חובה להזמין מראש.","ראשון בלילה / אחרי ארוחה"],
- ["🍸","גגות: Círculo de Bellas Artes","בר על הגג עם נוף ל-Gran Vía ו-Metrópolis. כניסה בתשלום קטן, שווה כל יורו בשקיעה.","שני אחרי רטירו"],
- ["🎨","מוזיאון תיסן-בורנמיסה","הקטן מבין ״המשולש״, אבל מכסה 700 שנה של אמנות. ממול לפראדו.","אם עוד יש כוח לאמנות"],
- ["🛍️","Malasaña בלילה","השכונה האלטרנטיבית — ברים, וינטג׳, אווירה צעירה. ליד Fuencarral.","שלישי אחרי השופינג"],
- ["🚌","Naviluz — אוטובוס אורות חג","אוטובוס פתוח שעושה סיבוב בין קישוטי חג המולד של העיר. כרטיסים נגמרים מהר בחגים.","ערב חופשי"]
+ ["","חנוכה במדריד","חנוכה נופל בדיוק על הטיול. להביא חנוכייה קטנה ונרות מהארץ ולהדליק בדירה כל ערב.","כל ערב"],
+ ["","שוק חג המולד ב-Plaza Mayor","הדוכנים המסורתיים, אורות, ו-Mercado de San Miguel הצמוד לטאפאס ויין. 10 דקות מהדירה.","ערב ראשון / שלישי"],
+ ["","צ׳ורוס ב-Chocolatería San Ginés","מוסד מ-1894 ליד Sol, פתוח כמעט מסביב לשעון. צ׳ורוס עם שוקולד חם אחרי ארוחת ערב.","אחרי כל ארוחת ערב"],
+ ["","הארמון המלכותי + Almudena","אחד הארמונות הגדולים באירופה. בחגים יש תורים — לקנות כרטיס אונליין.","רביעי אחה״צ"],
+ ["","מוזיאון ראינה סופיה — גרניקה","פיקאסו, דאלי, מירו. בערבים הכניסה בחינם (שעות משתנות — לבדוק באתר).","רביעי אחה״צ"],
+ ["","שקיעה במקדש דבוד","מקדש מצרי אמיתי על גבעה עם התצפית הכי יפה על העיר. שקיעה בסביבות 17:50.","שני / רביעי"],
+ ["","סיור באצטדיון סנטיאגו ברנבאו","אחרי השיפוץ הגדול — אחד האצטדיונים המרשימים בעולם. 15 דק׳ מטרו מ-Sol.","רביעי אחה״צ"],
+ ["","הופעת פלמנקו","Corral de la Morería (הכי ותיק), או Cardamomo ליד הדירה. חובה להזמין מראש.","ראשון בלילה / אחרי ארוחה"],
+ ["","גגות: Círculo de Bellas Artes","בר על הגג עם נוף ל-Gran Vía ו-Metrópolis. כניסה בתשלום קטן, שווה כל יורו בשקיעה.","שני אחרי רטירו"],
+ ["","מוזיאון תיסן-בורנמיסה","הקטן מבין ״המשולש״, אבל מכסה 700 שנה של אמנות. ממול לפראדו.","אם עוד יש כוח לאמנות"],
+ ["","Malasaña בלילה","השכונה האלטרנטיבית — ברים, וינטג׳, אווירה צעירה. ליד Fuencarral.","שלישי אחרי השופינג"],
+ ["","Naviluz — אוטובוס אורות חג","אוטובוס פתוח שעושה סיבוב בין קישוטי חג המולד של העיר. כרטיסים נגמרים מהר בחגים.","ערב חופשי"]
 ];
 
 /* ================= TABS ================= */
@@ -517,14 +525,26 @@ function madridDate(){ const n=madridNow(); return n.getFullYear()+"-"+String(n.
 (function(){
   const land=new Date("2026-12-06T20:30:00+01:00"), back=new Date("2026-12-10T08:30:00+01:00"), now=new Date();
   const el=document.getElementById("count");
-  if(now<land){ const d=Math.round((new Date("2026-12-06")-new Date(madridDate()))/864e5); el.textContent = d<=0 ? "✈️ טסים היום!" : d===1 ? "✈️ טסים מחר!" : `✈️ עוד ${d} ימים`; }
-  else if(now<back){ el.textContent="📍 אנחנו במדריד!"; }
-  else el.textContent="❤️ היה מעולה";
+  if(now<land){ const d=Math.round((new Date("2026-12-06")-new Date(madridDate()))/864e5); el.textContent = d<=0 ? "טסים היום!" : d===1 ? "טסים מחר!" : `עוד ${d} ימים`; }
+  else if(now<back){ el.textContent="אנחנו במדריד!"; }
+  else el.textContent="היה מעולה";
 })();
 
 /* ================= SCHEDULE ================= */
 const today=madridDate();
 let cur = DAYS.findIndex(d=>d.date===today); if(cur<0) cur=0;
+function actions(b){
+  if(!b||!b.length) return "";
+  let primaryUsed=false;
+  const items=b.map(([l,u])=>{ const lab=noEmo(l); const tel=/^tel:/.test(u);
+    let text=tel?"חייג":(/מסלול/.test(lab)?"נווט":lab);
+    let cls="act tonal"; if(!tel&&!primaryUsed){cls="act primary";primaryUsed=true;}
+    const icon=tel?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>'
+      :/google\.com\/maps|maps\.apple/.test(u)?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 19-9-9 19-2-8-8-2z"/></svg>'
+      :'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>';
+    return `<a class="${cls}" target="_blank" rel="noopener" href="${esc(u)}">${icon}<span>${esc(text)}</span></a>`; });
+  return `<div class="acts2">${items.join("")}</div>`;
+}
 function renderDays(){
   document.getElementById("days").innerHTML = DAYS.map((d,i)=>
     `<button class="${i===cur?'on':''} ${d.date===today?'today':''}" onclick="cur=${i};renderDays()"><small>${d.w}</small><b>${d.d}.12</b></button>`).join("");
@@ -532,18 +552,18 @@ function renderDays(){
   let nowIdx=-1;
   if(d.date===today) d.ev.forEach((e,i)=>{const [h,m]=e.t.split(":").map(Number); if(h*60+m<=nowMin) nowIdx=i;});
   document.getElementById("dayview").innerHTML =
-   `<div class="dayhead"><h3>${d.title}</h3>${d.tag?`<span class="pill">${d.tag}</span>`:""}</div>`+
+   `<div class="dayhead"><h3>${noEmo(d.title)}</h3>${d.tag?`<span class="pill">${noEmo(d.tag)}</span>`:""}</div>`+
    d.ev.map((e,i)=>`<div class="ev ${e.k} ${i===nowIdx?'now':''}">
       <div class="t">${e.t}</div>
-      <div class="body"><h4>${e.h}</h4><div class="where">📍 ${e.where}</div>
-        <ul>${e.li.map(x=>`<li>${x}</li>`).join("")}</ul>
-        ${e.b?`<div class="btns">${e.b.map(([l,u])=>`<a class="btn" target="_blank" rel="noopener" href="${esc(u)}">${l}</a>`).join("")}</div>`:""}
+      <div class="body"><h4>${noEmo(e.h)}</h4><div class="where">${noEmo(e.where)}</div>
+        <ul>${e.li.map(x=>`<li>${noEmo(x)}</li>`).join("")}</ul>
+        ${actions(e.b)}
       </div></div>`).join("");
 }
 renderDays();
 
 /* ================= WEATHER ================= */
-const WMO = c => c===0?["☀️","בהיר"]:c<=2?["🌤️","מעונן חלקית"]:c===3?["☁️","מעונן"]:c<=48?["🌫️","ערפל"]:c<=57?["🌦️","טפטוף"]:c<=67?["🌧️","גשם"]:c<=77?["🌨️","שלג"]:c<=82?["🌧️","ממטרים"]:c<=86?["🌨️","שלג"]:["⛈️","סופה"];
+const WMO = c => c===0?["","בהיר"]:c<=2?["","מעונן חלקית"]:c===3?["","מעונן"]:c<=48?["","ערפל"]:c<=57?["","טפטוף"]:c<=67?["","גשם"]:c<=77?["","שלג"]:c<=82?["","ממטרים"]:c<=86?["","שלג"]:["","סופה"];
 /* Fallback snapshot if the live forecast can't load */
 const WX_SNAP={updated:"2.12 · 09:50",now:{t:3,feels:1,code:3,wind:8},days:[
  ["2026-12-02",11,3,10,3],["2026-12-03",10,3,10,3],["2026-12-04",10,3,10,3],["2026-12-05",11,2,10,0],
@@ -558,19 +578,19 @@ async function loadWx(){
     catch(_){ const S=WX_SNAP; r={snap:S.updated,current:{temperature_2m:S.now.t,apparent_temperature:S.now.feels,weather_code:S.now.code,wind_speed_10m:S.now.wind},
       daily:{time:S.days.map(d=>d[0]),temperature_2m_max:S.days.map(d=>d[1]),temperature_2m_min:S.days.map(d=>d[2]),precipitation_probability_max:S.days.map(d=>d[3]),weather_code:S.days.map(d=>d[4])}}; }
     const c=r.current, [ce,cl]=WMO(c.weather_code);
-    document.getElementById("wxnow").innerHTML=`<div class="now-w"><div class="big">${ce}</div><div>
+    document.getElementById("wxnow").innerHTML=`<div class="now-w"><div>
       <div class="deg">${Math.round(c.temperature_2m)}°</div>
       <div>${cl} · מרגיש כמו ${Math.round(c.apparent_temperature)}° · רוח ${Math.round(c.wind_speed_10m)} קמ״ש</div>
       <div style="font-size:13px;color:var(--muted)">${r.snap?`תחזית מעודכנת ל-${r.snap} · לעדכון — לבקש מ-Claude`:"עכשיו במדריד · חי"}</div></div></div>`;
     const dn=["א׳","ב׳","ג׳","ד׳","ה׳","ו׳","ש׳"];
     const trip=[], D=r.daily;
     document.getElementById("wxdays").innerHTML = D.time.map((t,i)=>{
-      const isTrip = t>="2026-12-06" && t<="2026-12-10"; const [e]=WMO(D.weather_code[i]);
+      const isTrip = t>="2026-12-06" && t<="2026-12-10"; const [,e]=WMO(D.weather_code[i]);
       if(isTrip) trip.push({max:D.temperature_2m_max[i],min:D.temperature_2m_min[i],rain:D.precipitation_probability_max[i]});
       const dt=new Date(t+"T12:00");
-      return `<div class="wd ${isTrip?'trip':''}"><div class="dn">${dn[dt.getDay()]} ${dt.getDate()}.${dt.getMonth()+1}</div><div class="e">${e}</div>
+      return `<div class="wd ${isTrip?'trip':''}"><div class="dn">${dn[dt.getDay()]} ${dt.getDate()}.${dt.getMonth()+1}</div><div class="e" style="font-size:12px;color:var(--muted);min-height:32px;display:grid;place-items:center">${e}</div>
         <div class="hi">${Math.round(D.temperature_2m_max[i])}°</div><div class="lo">${Math.round(D.temperature_2m_min[i])}°</div>
-        <div class="rain">💧 ${D.precipitation_probability_max[i]??0}%</div></div>`;}).join("");
+        <div class="rain">${D.precipitation_probability_max[i]??0}%</div></div>`;}).join("");
     let tip;
     if(trip.length){
       const lo=Math.round(Math.min(...trip.map(x=>x.min))), hi=Math.round(Math.max(...trip.map(x=>x.max))), rain=Math.max(...trip.map(x=>x.rain??0));
@@ -605,13 +625,13 @@ let cat=Object.keys(PHRASES)[0];
 function renderPhrases(){
   document.getElementById("cats").innerHTML=Object.keys(PHRASES).map(c=>`<button class="${c===cat?'on':''}" onclick="cat='${c}';renderPhrases()">${c}</button>`).join("");
   document.getElementById("phrases").innerHTML=PHRASES[cat].map(([es,he,tr],i)=>
-    `<div class="ph" onclick="say(PHRASES[cat][${i}][0],this)"><div class="tx"><div class="es">${es}</div><div class="he">${he}</div><div class="tr">${tr}</div></div><button class="spk" aria-label="השמע">🔊</button></div>`).join("");
+    `<div class="ph" onclick="say(PHRASES[cat][${i}][0],this)"><div class="tx"><div class="es">${es}</div><div class="he">${he}</div><div class="tr">${tr}</div></div><button class="spk" aria-label="השמע"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></button></div>`).join("");
 }
 renderPhrases();
 
 /* ================= IDEAS ================= */
 document.getElementById("ideas").innerHTML=IDEAS.map(([em,h,p,s])=>
-  `<div class="card idea"><div class="em">${em}</div><div><h4>${h}</h4><p>${p}</p><div class="slot">🕐 מתי: ${s}</div></div></div>`).join("");
+  `<div class="card"><div><h4>${h}</h4><p>${p}</p><div class="slot">מתי: ${s}</div></div></div>`).join("");
 
 
 /* ================= WORD OF THE DAY ================= */
@@ -633,7 +653,7 @@ const WORDS=[
   if(i===undefined){ i=Math.floor(new Date(t)/864e5)%WORDS.length; }
   const [w,m,tr,ex]=WORDS[i];
   document.getElementById("wod").innerHTML=`<div style="flex:1"><div class="lbl">מילת היום</div><div class="w">${w}</div><div class="m">${m} · ${tr}</div><div class="x">${ex}</div></div>
-   <button class="spk" aria-label="השמע" id="wodSpk">🔊</button>`;
+   <button class="spk" aria-label="השמע" id="wodSpk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></button>`;
   document.getElementById("wodSpk").onclick=()=>say(w+". "+ex);
 })();
 
@@ -659,7 +679,7 @@ document.getElementById("splitBox").insertAdjacentHTML("beforeend",BROS.map(b=>`
 renderMe(); renderPayer();
 const fmt=n=>"€"+(Math.round(n*100)/100).toLocaleString("en",{minimumFractionDigits:0,maximumFractionDigits:2});
 const when=ts=>{ try{ return new Date(ts).toLocaleString("he-IL",{timeZone:"Europe/Madrid",day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"}); }catch(_){ return ""; } };
-function needMe(statusEl){ if(ME) return true; statusEl.textContent="קודם בחרו מי אתם למעלה 👆"; return false; }
+function needMe(statusEl){ if(ME) return true; statusEl.textContent="קודם בחרו מי אתם למעלה "; return false; }
 
 /* journal day options */
 document.getElementById("jDay").innerHTML=DAYS.map(d=>`<option value="${d.date}">${d.d}.12 · ${d.title}</option>`).join("");
@@ -708,7 +728,7 @@ function renderMoney(){
   const cr=BROS.filter(b=>bal[b]>0.005).map(b=>[b,bal[b]]), db=BROS.filter(b=>bal[b]<-0.005).map(b=>[b,-bal[b]]), out=[];
   cr.sort((a,b)=>b[1]-a[1]); db.sort((a,b)=>b[1]-a[1]);
   let i=0,j=0; while(i<db.length&&j<cr.length){ const x=Math.min(db[i][1],cr[j][1]); out.push(`<li><b>${db[i][0]}</b> ${g(db[i][0],'מעביר','מעבירה')} ל<b>${cr[j][0]}</b> <b style="direction:ltr;display:inline-block">${fmt(x)}</b></li>`); db[i][1]-=x; cr[j][1]-=x; if(db[i][1]<0.005)i++; if(cr[j][1]<0.005)j++; }
-  document.getElementById("settle").innerHTML=out.join("")||"<li>הכל מאוזן 👌</li>";
+  document.getElementById("settle").innerHTML=out.join("")||"<li>הכל מאוזן </li>";
   document.getElementById("expList").innerHTML=EXP.length?EXP.map(e=>`<div class="exp"><div>${esc(e.what)}<small>${esc(e.payer)} ${g(e.payer,'שילם','שילמה')} · ${esc(e.split.join(", "))} · ${when(e.ts)}</small></div>
     <div style="text-align:left"><div class="amt">${fmt(e.amount)}</div><button class="del" data-id="${esc(e.id)}">מחק</button></div></div>`).join(""):'<div class="status">עוד אין הוצאות.</div>';
   document.querySelectorAll("#expList .del").forEach(b=>b.onclick=async()=>{ if(b.dataset.c){ b.textContent="מוחק…"; try{await apiPost({action:"delExpense",id:b.dataset.id}); await refresh();}catch(_){b.textContent="שגיאה";} } else { b.dataset.c=1; b.textContent="בטוח? לחץ שוב"; setTimeout(()=>{delete b.dataset.c;b.textContent="מחק"},3000);} });
@@ -752,7 +772,7 @@ document.getElementById("expForm").onsubmit=async e=>{
   if(!split.length){ st.textContent="בחרו בין מי מתחלק"; return; }
   const btn=document.getElementById("expGo"); btn.disabled=true; st.textContent="שומר…";
   try{ await apiPost({action:"addExpense",amount,what,payer:PAYER,split,by:ME||PAYER});
-    document.getElementById("expAmt").value=""; document.getElementById("expWhat").value=""; await refresh(); st.textContent="✓ נוסף"; setTimeout(()=>st.textContent="",1500);
+    document.getElementById("expAmt").value=""; document.getElementById("expWhat").value=""; await refresh(); st.textContent="נוסף"; setTimeout(()=>st.textContent="",1500);
   }catch(x){ st.textContent=noPerm(x); }
   btn.disabled=false;
 };
@@ -761,7 +781,7 @@ document.getElementById("jForm").onsubmit=async e=>{
   const text=document.getElementById("jText").value.trim(); if(!text) return;
   const btn=document.getElementById("jGo"); btn.disabled=true; st.textContent="שומר…";
   try{ await apiPost({action:"addJournal",day:document.getElementById("jDay").value,text,who:ME});
-    document.getElementById("jText").value=""; await refresh(); st.textContent="✓ נשמר"; setTimeout(()=>st.textContent="",1500);
+    document.getElementById("jText").value=""; await refresh(); st.textContent="נשמר"; setTimeout(()=>st.textContent="",1500);
   }catch(x){ st.textContent=noPerm(x); }
   btn.disabled=false;
 };
@@ -774,30 +794,30 @@ document.getElementById("photoIn").onchange=async e=>{
     try{ const data=await shrink(f); await apiPost({action:"addPhoto",data,mime:"image/jpeg",who:ME,day:madridDate(),caption:""}); }
     catch(x){ st.textContent="העלאה נכשלה — "+noPerm(x); return; }
   }
-  await refresh(); st.textContent="✓ הועלה"; setTimeout(()=>st.textContent="",2000);
+  await refresh(); st.textContent="הועלה"; setTimeout(()=>st.textContent="",2000);
 };
 
 
 /* ================= PLACES ================= */
 let PL=[], plRate="fire", plPos=null;
-const CAT={food:["🍽️","אוכל"],bar:["🍷","בר"],cafe:["☕","קפה"],sight:["🏛️","אטרקציה"],shop:["🛍️","קניות"],other:["✨","אחר"]};
-const RT={fire:"🔥",good:"👍",meh:"😐"};
+const CAT={food:["","אוכל"],bar:["","בר"],cafe:["","קפה"],sight:["","אטרקציה"],shop:["","קניות"],other:["","אחר"]};
+const RT={fire:"חובה",good:"טוב",meh:"ככה-ככה"};
 const plMap=p=> (p.lat&&p.lng&&!isNaN(+p.lat)&&!isNaN(+p.lng)) ? `https://www.google.com/maps/search/?api=1&query=${+p.lat},${+p.lng}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name+" Madrid")}`;
 document.querySelectorAll("#plRate button").forEach(b=>b.onclick=()=>{plRate=b.dataset.r;document.querySelectorAll("#plRate button").forEach(x=>x.classList.toggle("on",x===b));});
 document.getElementById("plGeo").onclick=()=>{
   const st=document.getElementById("plGeoSt");
   if(!navigator.geolocation){ st.textContent="הטלפון לא תומך במיקום"; return; }
   st.textContent="מאתר…";
-  navigator.geolocation.getCurrentPosition(p=>{ plPos={lat:p.coords.latitude.toFixed(6),lng:p.coords.longitude.toFixed(6)}; st.textContent="✓ המיקום נשמר"; },
+  navigator.geolocation.getCurrentPosition(p=>{ plPos={lat:p.coords.latitude.toFixed(6),lng:p.coords.longitude.toFixed(6)}; st.textContent="המיקום נשמר"; },
     ()=>{ st.textContent="לא הצלחתי — אפשר לשמור בלי מיקום"; },{enableHighAccuracy:true,timeout:10000});
 };
 function renderPlaces(){
   const order={fire:0,good:1,meh:2};
   const list=[...PL].sort((a,b)=>(order[a.rating]??3)-(order[b.rating]??3)||(+b.ts)-(+a.ts));
   document.getElementById("places").innerHTML = list.length ? list.map(p=>{ const [ic,cl]=CAT[p.cat]||CAT.other;
-    return `<div class="pl"><div class="ic">${ic}</div><div><h5>${esc(p.name)}</h5>${p.note?`<p>${esc(p.note)}</p>`:""}<small>${esc(cl)} · ${esc(p.who)} · ${when(+p.ts)}</small>
-      <div class="acts"><a class="btn" target="_blank" rel="noopener" href="${esc(plMap(p))}">🗺️ מפה</a><button class="del" data-id="${esc(p.id)}">מחק</button></div></div>
-      <div class="rt">${RT[p.rating]||""}</div></div>`; }).join("") : '<div class="status">עוד לא שמרתם מקומות.</div>';
+    return `<div class="pl"><div><h5>${esc(p.name)}</h5>${p.note?`<p>${esc(p.note)}</p>`:""}<small>${esc(cl)} · ${esc(p.who)} · ${when(+p.ts)}</small>
+      <div class="acts"><a class="btn" target="_blank" rel="noopener" href="${esc(plMap(p))}">מפה</a><button class="del" data-id="${esc(p.id)}">מחק</button></div></div>
+      <div class="rt ${esc(p.rating)}">${RT[p.rating]||""}</div></div>`; }).join("") : '<div class="status">עוד לא שמרתם מקומות.</div>';
   document.querySelectorAll("#places .del").forEach(b=>b.onclick=async()=>{ if(b.dataset.c){ b.textContent="מוחק…"; try{await apiPost({action:"delPlace",id:b.dataset.id}); await refresh();}catch(_){b.textContent="שגיאה";} } else { b.dataset.c=1; b.textContent="בטוח? לחץ שוב"; setTimeout(()=>{delete b.dataset.c;b.textContent="מחק"},3000);} });
 }
 document.getElementById("plForm").onsubmit=async e=>{
@@ -807,7 +827,7 @@ document.getElementById("plForm").onsubmit=async e=>{
   try{ await apiPost({action:"addPlace",name,cat:document.getElementById("plCat").value,rating:plRate,note:document.getElementById("plNote").value.trim(),
       lat:plPos?plPos.lat:"",lng:plPos?plPos.lng:"",who:ME,day:madridDate()});
     document.getElementById("plName").value=""; document.getElementById("plNote").value=""; plPos=null; document.getElementById("plGeoSt").textContent="בלי מיקום — נחפש לפי השם";
-    await refresh(); st.textContent="✓ נשמר"; setTimeout(()=>st.textContent="",1500);
+    await refresh(); st.textContent="נשמר"; setTimeout(()=>st.textContent="",1500);
   }catch(x){ st.textContent=noPerm(x); }
   btn.disabled=false;
 };
@@ -816,10 +836,10 @@ document.getElementById("plCopy").onclick=async()=>{
   const good=PL.filter(p=>p.rating==="fire"||p.rating==="good");
   if(!good.length){ st.textContent="אין עדיין מקומות מומלצים"; return; }
   const groups={}; good.forEach(p=>(groups[p.cat]=groups[p.cat]||[]).push(p));
-  let txt="🇪🇸 ההמלצות שלנו ממדריד (רז, אסף ושרון)\n";
-  Object.keys(CAT).filter(c=>groups[c]).forEach(c=>{ txt+=`\n${CAT[c][0]} ${CAT[c][1]}\n`;
-    groups[c].sort((a,b)=>(a.rating==="fire"?0:1)-(b.rating==="fire"?0:1)).forEach(p=>{ txt+=`${RT[p.rating]} ${p.name}${p.note?" — "+p.note:""}\n${plMap(p)}\n`; }); });
-  try{ await navigator.clipboard.writeText(txt); st.textContent="✓ הרשימה הועתקה — אפשר להדביק בוואטסאפ"; }
+  let txt="ההמלצות שלנו ממדריד (רז, אסף ושרון)\n";
+  Object.keys(CAT).filter(c=>groups[c]).forEach(c=>{ txt+=`\n*${CAT[c][1]}*\n`;
+    groups[c].sort((a,b)=>(a.rating==="fire"?0:1)-(b.rating==="fire"?0:1)).forEach(p=>{ txt+=`${p.rating==="fire"?"(חובה) ":""}${p.name}${p.note?" — "+p.note:""}\n${plMap(p)}\n`; }); });
+  try{ await navigator.clipboard.writeText(txt); st.textContent="הרשימה הועתקה — אפשר להדביק בוואטסאפ"; }
   catch(_){ st.textContent="ההעתקה נכשלה"; }
 };
 
@@ -844,7 +864,7 @@ else st3("השרת עוד לא מחובר.");
 
 /* ================= HOME ================= */
 function taxi(on=true){ document.getElementById("taxi").classList.toggle("on",on); }
-function copyAddr(b){ navigator.clipboard?.writeText("Limehome Madrid, Calle del Príncipe 11, 28012 Madrid, Spain").then(()=>{b.textContent="✓ הועתק";setTimeout(()=>b.textContent="📋 העתק",1800)}).catch(()=>{}); }
+function copyAddr(b){ navigator.clipboard?.writeText("Limehome Madrid, Calle del Príncipe 11, 28012 Madrid, Spain").then(()=>{b.textContent="הועתק";setTimeout(()=>b.textContent="העתק",1800)}).catch(()=>{}); }
 </script>
 </body>
 </html>
