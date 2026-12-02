@@ -176,6 +176,19 @@ blockquote{border-inline-start:4px solid var(--gold);background:#fff6e6;padding:
 .wod .x{font-size:13px;opacity:.75;direction:ltr;text-align:right;margin-top:4px}
 .wod .spk{background:var(--gold);color:var(--ink)}
 .sub-h{font-size:18px;margin:20px 0 8px}
+
+.pl{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.pl:last-child{border:0}
+.pl .ic{font-size:26px;line-height:1}
+.pl h5{font-size:16px;margin:0}
+.pl p{font-size:14px;color:#4a3b2f;margin:2px 0}
+.pl small{color:var(--muted);font-size:12px}
+.pl .rt{font-size:20px}
+.pl .acts{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.rate3{display:flex;gap:8px}
+.rate3 button{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 4px;font:inherit;font-size:15px;cursor:pointer;min-height:44px}
+.rate3 button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.geo{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
 footer{color:var(--muted);font-size:12px;text-align:center;padding:12px 0 24px}
 </style>
 </head>
@@ -274,7 +287,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:12px 0 24px}
 <!-- ===== MEMORIES ===== -->
 <section id="s-mem">
   <h2>זכרונות</h2>
-  <p class="lead">קיר תמונות ויומן ערב — כל אחד מוסיף, כולם רואים.</p>
+  <p class="lead">יומן ערב, המקומות שאהבנו וקיר תמונות — כל אחד מוסיף, כולם רואים.</p>
   <div class="card gate"><form class="gateForm form"><b>🔒 אזור האחים</b><span style="font-size:14px;color:var(--muted)">הכניסו את קוד הטיול (פעם אחת בכל טלפון)</span><input placeholder="קוד טיול" autocapitalize="off" autocomplete="off"><button class="go">כניסה</button><div class="status"></div></form></div>
   <div class="gated">
   <div class="me">אני: <span class="seg meSeg"></span></div>
@@ -289,6 +302,28 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:12px 0 24px}
   </div>
   <div class="status" id="jStatus"></div>
   <div id="journal"></div>
+
+
+  <h3 class="sub-h">📍 המקומות שלנו</h3>
+  <p class="lead" style="margin-bottom:10px">מקום שהיה מגניב? שומרים אותו — לפעם הבאה ולהמלצות.</p>
+  <div class="card">
+    <form class="form" id="plForm">
+      <input id="plName" placeholder="שם המקום (למשל: Casa Labra)" maxlength="80" required>
+      <select id="plCat">
+        <option value="food">🍽️ אוכל</option><option value="bar">🍷 בר / וורמוט</option><option value="cafe">☕ קפה / קינוח</option>
+        <option value="sight">🏛️ אטרקציה</option><option value="shop">🛍️ קניות</option><option value="other">✨ אחר</option>
+      </select>
+      <div class="rate3" id="plRate">
+        <button type="button" data-r="fire" class="on">🔥 חובה</button><button type="button" data-r="good">👍 טוב</button><button type="button" data-r="meh">😐 ככה-ככה</button>
+      </div>
+      <textarea id="plNote" placeholder="מה היה מיוחד? מה להזמין?" maxlength="300" style="min-height:64px"></textarea>
+      <div class="geo"><button type="button" class="btn" id="plGeo">📍 אני פה עכשיו</button><span id="plGeoSt">בלי מיקום — נחפש לפי השם</span></div>
+      <button class="go" id="plGo">שמור מקום</button>
+    </form>
+  </div>
+  <div class="status" id="plStatus"></div>
+  <div class="btns" style="margin-bottom:8px"><button class="btn p" id="plCopy">📋 העתק רשימת המלצות</button></div>
+  <div class="card" id="places"></div>
 
   <h3 class="sub-h">📸 קיר תמונות</h3>
   <label class="upl" id="uplBox">📷 הוסף תמונות<input type="file" id="photoIn" accept="image/*" multiple></label>
@@ -633,7 +668,7 @@ document.getElementById("jDay").innerHTML=DAYS.map(d=>`<option value="${d.date}"
 const API_URL = "https://script.google.com/macros/s/AKfycbyWxfuIZyIpt1Ahdd00M4R6FC6aElFKJXirxz2fNtrIUaoOM0T-7l_mZ_tFhdIdF2Q/exec";
 let CODE=null; try{ CODE=localStorage.getItem("tripCode"); }catch(_){}
 let EXP=[], JRN=[], PH=[], LIVE=false;
-const st3=msg=>["moneyStatus","jStatus","pStatus"].forEach(id=>document.getElementById(id).textContent=msg);
+const st3=msg=>["moneyStatus","jStatus","pStatus","plStatus"].forEach(id=>document.getElementById(id).textContent=msg);
 async function apiGet(params){ const r=await fetch(API_URL+"?"+new URLSearchParams(params)); return r.json(); }
 async function apiPost(body){ const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...body,code:CODE})}); const j=await r.json(); if(!j.ok) throw new Error(j.error||"error"); return j; }
 
@@ -658,6 +693,7 @@ async function refresh(){
     EXP=j.expenses.map(e=>({...e,amount:parseFloat(e.amount)||0,ts:+e.ts,split:String(e.split||"").split(",").filter(Boolean)})).sort((a,b)=>b.ts-a.ts);
     JRN=j.journal.map(x=>({...x,ts:+x.ts}));
     PH=j.photos.map(x=>({...x,ts:+x.ts})).sort((a,b)=>b.ts-a.ts);
+    PL=j.places||[]; renderPlaces();
     const sig=PH.map(p=>p.id).join(); LIVE=true; st3(""); renderMoney(); renderJournal(); if(sig!==window._phSig){ window._phSig=sig; renderPhotos(); }
   }catch(_){ st3("אין חיבור כרגע — מציג את מה שנטען לאחרונה"); }
 }
@@ -740,6 +776,52 @@ document.getElementById("photoIn").onchange=async e=>{
   await refresh(); st.textContent="✓ הועלה"; setTimeout(()=>st.textContent="",2000);
 };
 
+
+/* ================= PLACES ================= */
+let PL=[], plRate="fire", plPos=null;
+const CAT={food:["🍽️","אוכל"],bar:["🍷","בר"],cafe:["☕","קפה"],sight:["🏛️","אטרקציה"],shop:["🛍️","קניות"],other:["✨","אחר"]};
+const RT={fire:"🔥",good:"👍",meh:"😐"};
+const plMap=p=> (p.lat&&p.lng&&!isNaN(+p.lat)&&!isNaN(+p.lng)) ? `https://www.google.com/maps/search/?api=1&query=${+p.lat},${+p.lng}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name+" Madrid")}`;
+document.querySelectorAll("#plRate button").forEach(b=>b.onclick=()=>{plRate=b.dataset.r;document.querySelectorAll("#plRate button").forEach(x=>x.classList.toggle("on",x===b));});
+document.getElementById("plGeo").onclick=()=>{
+  const st=document.getElementById("plGeoSt");
+  if(!navigator.geolocation){ st.textContent="הטלפון לא תומך במיקום"; return; }
+  st.textContent="מאתר…";
+  navigator.geolocation.getCurrentPosition(p=>{ plPos={lat:p.coords.latitude.toFixed(6),lng:p.coords.longitude.toFixed(6)}; st.textContent="✓ המיקום נשמר"; },
+    ()=>{ st.textContent="לא הצלחתי — אפשר לשמור בלי מיקום"; },{enableHighAccuracy:true,timeout:10000});
+};
+function renderPlaces(){
+  const order={fire:0,good:1,meh:2};
+  const list=[...PL].sort((a,b)=>(order[a.rating]??3)-(order[b.rating]??3)||(+b.ts)-(+a.ts));
+  document.getElementById("places").innerHTML = list.length ? list.map(p=>{ const [ic,cl]=CAT[p.cat]||CAT.other;
+    return `<div class="pl"><div class="ic">${ic}</div><div><h5>${esc(p.name)}</h5>${p.note?`<p>${esc(p.note)}</p>`:""}<small>${esc(cl)} · ${esc(p.who)} · ${when(+p.ts)}</small>
+      <div class="acts"><a class="btn" target="_blank" rel="noopener" href="${esc(plMap(p))}">🗺️ מפה</a><button class="del" data-id="${esc(p.id)}">מחק</button></div></div>
+      <div class="rt">${RT[p.rating]||""}</div></div>`; }).join("") : '<div class="status">עוד לא שמרתם מקומות.</div>';
+  document.querySelectorAll("#places .del").forEach(b=>b.onclick=async()=>{ if(b.dataset.c){ b.textContent="מוחק…"; try{await apiPost({action:"delPlace",id:b.dataset.id}); await refresh();}catch(_){b.textContent="שגיאה";} } else { b.dataset.c=1; b.textContent="בטוח? לחץ שוב"; setTimeout(()=>{delete b.dataset.c;b.textContent="מחק"},3000);} });
+}
+document.getElementById("plForm").onsubmit=async e=>{
+  e.preventDefault(); const st=document.getElementById("plStatus"); if(!needMe(st)) return;
+  const name=document.getElementById("plName").value.trim(); if(!name) return;
+  const btn=document.getElementById("plGo"); btn.disabled=true; st.textContent="שומר…";
+  try{ await apiPost({action:"addPlace",name,cat:document.getElementById("plCat").value,rating:plRate,note:document.getElementById("plNote").value.trim(),
+      lat:plPos?plPos.lat:"",lng:plPos?plPos.lng:"",who:ME,day:madridDate()});
+    document.getElementById("plName").value=""; document.getElementById("plNote").value=""; plPos=null; document.getElementById("plGeoSt").textContent="בלי מיקום — נחפש לפי השם";
+    await refresh(); st.textContent="✓ נשמר"; setTimeout(()=>st.textContent="",1500);
+  }catch(x){ st.textContent=noPerm(x); }
+  btn.disabled=false;
+};
+document.getElementById("plCopy").onclick=async()=>{
+  const st=document.getElementById("plStatus");
+  const good=PL.filter(p=>p.rating==="fire"||p.rating==="good");
+  if(!good.length){ st.textContent="אין עדיין מקומות מומלצים"; return; }
+  const groups={}; good.forEach(p=>(groups[p.cat]=groups[p.cat]||[]).push(p));
+  let txt="🇪🇸 ההמלצות שלנו ממדריד (רז, אסף ושרון)\n";
+  Object.keys(CAT).filter(c=>groups[c]).forEach(c=>{ txt+=`\n${CAT[c][0]} ${CAT[c][1]}\n`;
+    groups[c].sort((a,b)=>(a.rating==="fire"?0:1)-(b.rating==="fire"?0:1)).forEach(p=>{ txt+=`${RT[p.rating]} ${p.name}${p.note?" — "+p.note:""}\n${plMap(p)}\n`; }); });
+  try{ await navigator.clipboard.writeText(txt); st.textContent="✓ הרשימה הועתקה — אפשר להדביק בוואטסאפ"; }
+  catch(_){ st.textContent="ההעתקה נכשלה"; }
+};
+
 /* schedule from the sheet (falls back to the built-in copy) */
 async function loadSchedule(){
   try{ const j=await apiGet({action:"schedule"}); if(!j.ok||!j.schedule.length) return;
@@ -755,7 +837,7 @@ async function loadSchedule(){
   }catch(_){}
 }
 
-renderGate(); renderMoney(); renderJournal(); renderPhotos();
+renderGate(); renderMoney(); renderJournal(); renderPhotos(); renderPlaces();
 if(API_URL.startsWith("https://")){ loadSchedule(); refresh(); setInterval(()=>{ if(!document.hidden) refresh(); },30000); }
 else st3("השרת עוד לא מחובר.");
 
