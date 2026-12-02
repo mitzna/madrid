@@ -630,7 +630,7 @@ document.getElementById("jDay").innerHTML=DAYS.map(d=>`<option value="${d.date}"
 { const t=madridDate(); if(DAYS.some(d=>d.date===t)) document.getElementById("jDay").value=t; }
 
 /* ================= BACKEND (Google Apps Script) ================= */
-const API_URL = "__API_URL__";
+const API_URL = "https://script.google.com/macros/s/AKfycbyWxfuIZyIpt1Ahdd00M4R6FC6aElFKJXirxz2fNtrIUaoOM0T-7l_mZ_tFhdIdF2Q/exec";
 let CODE=null; try{ CODE=localStorage.getItem("tripCode"); }catch(_){}
 let EXP=[], JRN=[], PH=[], LIVE=false;
 const st3=msg=>["moneyStatus","jStatus","pStatus"].forEach(id=>document.getElementById(id).textContent=msg);
@@ -658,7 +658,7 @@ async function refresh(){
     EXP=j.expenses.map(e=>({...e,amount:parseFloat(e.amount)||0,ts:+e.ts,split:String(e.split||"").split(",").filter(Boolean)})).sort((a,b)=>b.ts-a.ts);
     JRN=j.journal.map(x=>({...x,ts:+x.ts}));
     PH=j.photos.map(x=>({...x,ts:+x.ts})).sort((a,b)=>b.ts-a.ts);
-    LIVE=true; st3(""); renderMoney(); renderJournal(); renderPhotos();
+    const sig=PH.map(p=>p.id).join(); LIVE=true; st3(""); renderMoney(); renderJournal(); if(sig!==window._phSig){ window._phSig=sig; renderPhotos(); }
   }catch(_){ st3("אין חיבור כרגע — מציג את מה שנטען לאחרונה"); }
 }
 
@@ -681,16 +681,29 @@ function renderJournal(){
   document.getElementById("journal").innerHTML = DAYS.filter(d=>byDay[d.date]).map(d=>`<div class="jday"><h4>${d.d}.12 · ${esc(d.title)}</h4>${
     byDay[d.date].sort((a,b)=>a.ts-b.ts).map(j=>`<div class="jentry"><p>${esc(j.text)}</p><small>— ${esc(j.who)} · ${when(j.ts)}</small></div>`).join("")}</div>`).join("") || '<div class="status">היומן ריק — הערב הראשון שלכם עוד לפניכם.</div>';
 }
-const imgUrl=id=>"https://drive.google.com/thumbnail?id="+encodeURIComponent(id)+"&sz=w1600";
+const PHOTO_CACHE={};
+async function loadPhoto(id,img){
+  try{
+    if(!PHOTO_CACHE[id]){ const j=await apiGet({action:"photo",id,code:CODE}); if(!j.ok||!j.data) return; PHOTO_CACHE[id]="data:image/jpeg;base64,"+j.data; }
+    img.src=PHOTO_CACHE[id];
+  }catch(_){}
+}
 function renderPhotos(){
-  document.getElementById("photos").innerHTML = PH.filter(p=>/^[\w-]+$/.test(p.fileId)).map(p=>`<div class="photo"><img loading="lazy" referrerpolicy="no-referrer" src="${imgUrl(p.fileId)}" data-cap="${esc((p.caption?p.caption+' · ':'')+p.who)}" alt=""><div>${p.caption?esc(p.caption)+'<br>':''}<small>${esc(p.who)} · ${when(p.ts)}</small></div></div>`).join("") || '<div class="status">עוד אין תמונות.</div>';
-  document.querySelectorAll(".photo img").forEach(im=>im.onclick=()=>{document.getElementById("lbImg").src=im.src;document.getElementById("lbCap").textContent=im.dataset.cap;document.getElementById("lb").classList.add("on");});
+  const box=document.getElementById("photos");
+  box.innerHTML = PH.map(p=>`<div class="photo"><img data-id="${esc(p.id)}" data-cap="${esc((p.caption?p.caption+' · ':'')+p.who)}" alt="" style="background:#eee"><div>${p.caption?esc(p.caption)+'<br>':''}<small>${esc(p.who)} · ${when(p.ts)}</small></div></div>`).join("") || '<div class="status">עוד אין תמונות.</div>';
+  box.querySelectorAll("img").forEach(im=>{ loadPhoto(im.dataset.id,im);
+    im.onclick=()=>{ if(!im.src) return; document.getElementById("lbImg").src=im.src;document.getElementById("lbCap").textContent=im.dataset.cap;document.getElementById("lb").classList.add("on");}; });
 }
 async function shrink(file){
-  const bmp=await createImageBitmap(file); const M=1600, s=Math.min(1,M/Math.max(bmp.width,bmp.height));
-  const c=document.createElement("canvas"); c.width=Math.round(bmp.width*s); c.height=Math.round(bmp.height*s);
-  c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
-  return c.toDataURL("image/jpeg",0.82).split(",")[1];
+  const bmp=await createImageBitmap(file);
+  for(const [M,q] of [[1280,.72],[1024,.65],[800,.6],[640,.55]]){
+    const s=Math.min(1,M/Math.max(bmp.width,bmp.height));
+    const c=document.createElement("canvas"); c.width=Math.round(bmp.width*s); c.height=Math.round(bmp.height*s);
+    c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+    const d=c.toDataURL("image/jpeg",q).split(",")[1];
+    if(d.length<260000) return d;
+  }
+  throw new Error("big");
 }
 const noPerm=x=>x&&x.message==="code"?"הקוד לא תקין — היכנסו מחדש":"לא נשמר, נסו שוב";
 
