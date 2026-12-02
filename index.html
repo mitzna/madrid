@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b8321f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="מדריד">
+<title>מדריד · האחים מצנע · דצמבר 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#b8321f; --red-d:#8f2414; --gold:#e8a33d; --cream:#fbf5ec; --paper:#fffdf9;
+  --ink:#24180f; --muted:#7a6a5c; --line:#eadfce; --green:#2f7d5b; --blue:#2b5f8a;
+  --r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Heebo,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+a{color:var(--red);font-weight:500}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+
+/* header */
+header{background:var(--red);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 0 22px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:auto -40px -60px auto;width:220px;height:220px;border-radius:50%;background:var(--gold);opacity:.22}
+.eyebrow{font-size:13px;letter-spacing:.08em;opacity:.85}
+h1{font-family:Fraunces,serif;font-weight:900;font-size:44px;line-height:1;margin:4px 0 6px;letter-spacing:-.01em}
+.sub{font-size:15px;opacity:.95}
+.count{display:inline-flex;gap:8px;align-items:center;margin-top:12px;background:rgba(255,255,255,.15);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+
+/* tabs */
+nav{position:fixed;bottom:0;inset-inline:0;background:var(--paper);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20;box-shadow:0 -4px 20px rgba(0,0,0,.05)}
+nav button{flex:1;background:none;border:0;font:inherit;font-size:11px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;cursor:pointer;border-radius:10px}
+nav button .i{font-size:22px;line-height:1}
+nav button.on{color:var(--red);font-weight:700;background:#f8e9e4}
+section{display:none;padding:20px 0}
+section.on{display:block}
+h2{font-family:Fraunces,serif;font-size:28px;margin-bottom:4px}
+.lead{color:var(--muted);margin-bottom:16px;font-size:15px}
+
+/* cards */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;background:#f3e6d6;color:var(--red-d)}
+.pill.g{background:#e2f1e9;color:var(--green)}
+.pill.b{background:#e3edf6;color:var(--blue)}
+blockquote{border-inline-start:4px solid var(--gold);background:#fff6e6;padding:10px 14px;border-radius:8px;margin:10px 0;font-size:14px}
+
+/* schedule */
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.days button{flex:0 0 auto;border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:8px 14px;font:inherit;cursor:pointer;text-align:center;min-width:72px}
+.days button b{display:block;font-size:20px;font-family:Fraunces,serif}
+.days button small{font-size:12px;color:var(--muted)}
+.days button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.days button.on small{color:#d9cbbb}
+.days button.today{box-shadow:0 0 0 2px var(--gold)}
+.dayhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.dayhead h3{font-size:20px}
+.ev{display:grid;grid-template-columns:62px 1fr;gap:12px;position:relative;padding-bottom:14px}
+.ev::before{content:"";position:absolute;inset-inline-start:30px;top:30px;bottom:0;width:2px;background:var(--line)}
+.ev:last-child::before{display:none}
+.t{font-weight:900;font-size:15px;text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 0;height:fit-content;position:relative;z-index:1;direction:ltr}
+.ev.food .t{border-color:#f0c9a0;background:#fff4e6}
+.ev.fly .t{border-color:#b9d2e8;background:#eef5fb}
+.ev.free .t{border-style:dashed;color:var(--muted)}
+.ev .body{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ev.now .body{border:2px solid var(--gold);box-shadow:0 4px 18px rgba(232,163,61,.25)}
+.ev h4{font-size:16px;margin-bottom:2px}
+.ev .where{font-size:13px;color:var(--muted);margin-bottom:6px}
+.ev ul{padding-inline-start:18px;font-size:14px}
+.ev li{margin:2px 0}
+.ev details{margin-top:6px;font-size:14px}
+.ev summary{cursor:pointer;color:var(--red);font-weight:500}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;color:var(--ink);text-decoration:none;cursor:pointer;font-weight:500}
+.btn.p{background:var(--red);color:#fff;border-color:var(--red)}
+
+/* weather */
+.now-w{display:flex;align-items:center;gap:16px}
+.now-w .big{font-size:56px;line-height:1}
+.now-w .deg{font-family:Fraunces,serif;font-size:48px;font-weight:900;line-height:1;direction:ltr}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.wd{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.wd.trip{border:2px solid var(--red);background:#fff7f4}
+.wd .e{font-size:30px}
+.wd .hi{font-weight:900;font-size:18px;direction:ltr}
+.wd .lo{color:var(--muted);font-size:14px;direction:ltr}
+.wd .rain{font-size:12px;color:var(--blue)}
+.wd .dn{font-size:13px;font-weight:700}
+.tip{font-size:14px}
+
+/* address */
+.addr{background:var(--ink);color:#fff;border-radius:20px;padding:22px;margin-bottom:12px}
+.addr .lang{font-size:12px;letter-spacing:.1em;opacity:.7;margin-bottom:6px}
+.addr p{font-size:22px;font-weight:700;line-height:1.35;direction:ltr;text-align:left}
+.addr hr{border:0;border-top:1px solid rgba(255,255,255,.2);margin:16px 0}
+.addr .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.addr .btn.p{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+#taxi{position:fixed;inset:0;background:#fff;z-index:50;display:none;flex-direction:column;justify-content:center;padding:28px;text-align:left;direction:ltr}
+#taxi.on{display:flex}
+#taxi p{font-size:clamp(28px,8vw,46px);font-weight:900;line-height:1.2;color:var(--ink)}
+#taxi small{font-size:20px;color:var(--muted);margin-top:18px;display:block}
+#taxi button{position:absolute;top:calc(16px + env(safe-area-inset-top));right:16px;font-size:16px}
+
+/* phrasebook */
+.cats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.cats button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.cats button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.ph{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;cursor:pointer;transition:transform .1s}
+.ph:active{transform:scale(.98)}
+.ph .tx{flex:1}
+.ph .es{font-size:18px;font-weight:700;direction:ltr;text-align:right}
+.ph .he{font-size:14px;color:var(--ink)}
+.ph .tr{font-size:13px;color:var(--muted)}
+.spk{flex:0 0 44px;height:44px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center}
+.ph.playing .spk{background:var(--gold);animation:pulse .8s infinite}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.free-say{display:flex;gap:8px;margin-bottom:6px}
+.free-say input{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:16px;direction:ltr;background:#fff}
+.rate{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:14px}
+
+/* ideas */
+.idea{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.idea .em{font-size:30px;line-height:1}
+.idea h4{font-size:16px}
+.idea p{font-size:14px;color:#4a3b2f}
+.slot{font-size:12px;color:var(--green);font-weight:700;margin-top:4px}
+
+/* shared features */
+.me{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;font:inherit;font-size:14px;padding:8px 14px;cursor:pointer;min-height:40px}
+.seg button.on{background:var(--ink);color:#fff}
+.form{display:grid;gap:10px}
+.form input,.form textarea,.form select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.form textarea{min-height:90px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:10px}
+.chk{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;align-items:center}
+.chk label{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:#fff;cursor:pointer}
+.go{border:0;background:var(--red);color:#fff;font:inherit;font-weight:700;font-size:16px;border-radius:12px;padding:12px;cursor:pointer;min-height:48px}
+.go:disabled{opacity:.5}
+.status{font-size:13px;color:var(--muted);margin:6px 0}
+.bal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.bal div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+.bal b{display:block;font-size:20px;direction:ltr}
+.bal .pos b{color:var(--green)} .bal .neg b{color:var(--red)}
+.settle{font-size:15px}
+.settle li{margin:4px 0}
+.total{font-family:Fraunces,serif;font-size:34px;font-weight:900;direction:ltr;display:inline-block}
+.exp{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.exp:last-child{border:0}
+.exp .amt{font-weight:900;direction:ltr;white-space:nowrap}
+.exp small{color:var(--muted);display:block}
+.del{border:0;background:none;color:var(--muted);cursor:pointer;font-size:13px;padding:2px 0}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.photo{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.photo img{width:100%;aspect-ratio:1;object-fit:cover;display:block;cursor:zoom-in}
+.photo div{padding:6px 10px;font-size:13px}
+.photo small{color:var(--muted)}
+.upl{display:flex;align-items:center;justify-content:center;gap:8px;border:2px dashed var(--line);border-radius:14px;padding:18px;cursor:pointer;font-weight:700;color:var(--red);background:#fff;margin-bottom:8px}
+.upl input{display:none}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:60;display:none;align-items:center;justify-content:center;padding:16px;flex-direction:column;gap:10px;color:#fff}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:80vh;border-radius:8px}
+.jday{margin-bottom:16px}
+.jday h4{font-size:15px;margin-bottom:6px;color:var(--red-d)}
+.jentry{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:6px}
+.jentry p{font-size:15px;white-space:pre-wrap}
+.jentry small{color:var(--muted);font-size:12px}
+.wod{background:var(--ink);color:#fff;border-radius:18px;padding:16px;margin-bottom:16px;display:flex;align-items:center;gap:14px}
+.wod .lbl{font-size:12px;opacity:.7}
+.wod .w{font-family:Fraunces,serif;font-size:30px;font-weight:900;line-height:1.1;direction:ltr;text-align:right}
+.wod .m{font-size:14px;opacity:.9}
+.wod .x{font-size:13px;opacity:.75;direction:ltr;text-align:right;margin-top:4px}
+.wod .spk{background:var(--gold);color:var(--ink)}
+.sub-h{font-size:18px;margin:20px 0 8px}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:12px 0 24px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">רז · אסף · שרון</div>
+    <h1>Madrid</h1>
+    <div class="sub">6–10 בדצמבר 2026</div>
+    <div class="count" id="count">…</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ===== SCHEDULE ===== -->
+<section id="s-plan" class="on">
+  <h2>לו״ז</h2>
+  <p class="lead">כל השעות בשעון מדריד (שעה אחת פחות מישראל).</p>
+  <div class="wod" id="wod"></div>
+  <div class="days" id="days"></div>
+  <div id="dayview"></div>
+</section>
+
+
+<!-- ===== HOME ===== -->
+<section id="s-home">
+  <h2>הדירה</h2>
+  <p class="lead">להראות לנהג מונית, או ללחוץ ולתת לטלפון להגיד.</p>
+  <div class="addr">
+    <div class="lang">ESPAÑOL</div>
+    <p>Limehome Madrid<br>Calle del Príncipe, 11<br>28012 Madrid</p>
+    <div class="btns">
+      <button class="btn p" onclick="say('Por favor, lléveme a la Calle del Príncipe, número once. Cerca de la Plaza de Santa Ana.')">🔊 להשמיע לנהג</button>
+      <button class="btn" onclick="taxi()">🚕 מסך מלא</button>
+    </div>
+    <hr>
+    <div class="lang">ENGLISH</div>
+    <p>Limehome Madrid<br>11 Príncipe Street<br>28012 Madrid, Spain</p>
+    <div class="btns">
+      <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Limehome+Calle+del+Principe+11+Madrid">📍 Google Maps</a>
+      <a class="btn" target="_blank" href="https://maps.apple.com/?q=Calle+del+Principe+11,+Madrid">🗺️ Apple Maps</a>
+      <button class="btn" onclick="copyAddr(this)">📋 העתק</button>
+    </div>
+  </div>
+  <div class="card">
+    <h4 style="margin-bottom:6px">מה יש מסביב</h4>
+    <ul style="padding-inline-start:18px;font-size:14px">
+      <li>רובע Huertas / Las Letras — שתי דקות מ-Plaza de Santa Ana</li>
+      <li>Puerta del Sol ותחנת המטרו Sol — כ-5 דקות הליכה</li>
+      <li>הפראדו — כ-15 דקות הליכה</li>
+      <li>Plaza Mayor — כ-10 דקות הליכה</li>
+    </ul>
+  </div>
+  <blockquote>מהשדה לדירה: מונית לבנה מהתור הרשמי בטרמינל 1 עולה תעריף קבוע למרכז (בערך 33€). מונית ≈ 25–30 דקות בערב.</blockquote>
+  <div class="card">
+    <h4 style="margin-bottom:6px">חירום</h4>
+    <div class="btns">
+      <a class="btn p" href="tel:112">🚨 112 · חירום</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== MONEY ===== -->
+<section id="s-money">
+  <h2>קופה</h2>
+  <p class="lead">מי שילם על מה — והאפליקציה מחשבת מי חייב למי. משותף לשלושתכם.</p>
+  <div class="card gate"><form class="gateForm form"><b>🔒 אזור האחים</b><span style="font-size:14px;color:var(--muted)">הכניסו את קוד הטיול (פעם אחת בכל טלפון)</span><input placeholder="קוד טיול" autocapitalize="off" autocomplete="off"><button class="go">כניסה</button><div class="status"></div></form></div>
+  <div class="gated">
+  <div class="me">אני: <span class="seg meSeg"></span></div>
+  <div class="card">
+    <form class="form" id="expForm">
+      <div class="row2">
+        <input id="expAmt" type="number" inputmode="decimal" step="0.01" min="0" placeholder="€ סכום" required>
+        <input id="expWhat" placeholder="על מה? (מונית, טאפאס…)" required maxlength="80">
+      </div>
+      <div class="chk"><span>שילם:</span><span class="seg" id="payerSeg"></span></div>
+      <div class="chk" id="splitBox"><span>מתחלק בין:</span></div>
+      <button class="go" id="expGo">➕ הוסף הוצאה</button>
+    </form>
+  </div>
+  <div class="status" id="moneyStatus"></div>
+  <div class="card" style="text-align:center">
+    <div style="font-size:13px;color:var(--muted)">סה״כ הוצאות משותפות</div>
+    <div class="total" id="total">€0</div>
+  </div>
+  <div class="bal" id="bal"></div>
+  <div class="card"><h4 style="margin-bottom:6px">כדי לסגור חשבון</h4><ul class="settle" id="settle" style="padding-inline-start:18px"></ul></div>
+  <h3 class="sub-h">כל ההוצאות</h3>
+  <div class="card" id="expList"></div>
+  </div>
+</section>
+
+<!-- ===== MEMORIES ===== -->
+<section id="s-mem">
+  <h2>זכרונות</h2>
+  <p class="lead">קיר תמונות ויומן ערב — כל אחד מוסיף, כולם רואים.</p>
+  <div class="card gate"><form class="gateForm form"><b>🔒 אזור האחים</b><span style="font-size:14px;color:var(--muted)">הכניסו את קוד הטיול (פעם אחת בכל טלפון)</span><input placeholder="קוד טיול" autocapitalize="off" autocomplete="off"><button class="go">כניסה</button><div class="status"></div></form></div>
+  <div class="gated">
+  <div class="me">אני: <span class="seg meSeg"></span></div>
+
+  <h3 class="sub-h">📝 יומן ערב</h3>
+  <div class="card">
+    <form class="form" id="jForm">
+      <select id="jDay"></select>
+      <textarea id="jText" placeholder="משפט אחד (או שלושה) על היום…" maxlength="1200" required></textarea>
+      <button class="go" id="jGo">שמור ביומן</button>
+    </form>
+  </div>
+  <div class="status" id="jStatus"></div>
+  <div id="journal"></div>
+
+  <h3 class="sub-h">📸 קיר תמונות</h3>
+  <label class="upl" id="uplBox">📷 הוסף תמונות<input type="file" id="photoIn" accept="image/*" multiple></label>
+  <div class="status" id="pStatus"></div>
+  <div class="photos" id="photos"></div>
+  </div>
+</section>
+
+<!-- ===== PHRASES ===== -->
+<section id="s-talk">
+  <h2>שיחון</h2>
+  <p class="lead">לוחצים על משפט — והטלפון אומר אותו בספרדית.</p>
+  <div class="free-say">
+    <input id="freeTxt" placeholder="Escribe algo en español…">
+    <button class="spk" onclick="say(document.getElementById('freeTxt').value)">🔊</button>
+  </div>
+  <div class="rate">מהירות:
+    <input type="range" id="rate" min="0.5" max="1.2" step="0.1" value="0.85">
+    <span id="rateV">0.85</span>
+  </div>
+  <div class="cats" id="cats"></div>
+  <div id="phrases"></div>
+</section>
+
+<!-- ===== IDEAS ===== -->
+<section id="s-more">
+  <h2>מזג אוויר</h2>
+  <p class="lead">תחזית למדריד. ימי הטיול מסומנים באדום.</p>
+  <div class="card" id="wxnow">טוען…</div>
+  <div class="wgrid" id="wxdays"></div>
+  <div class="card tip" style="margin-top:12px" id="wxtip"></div>
+  <h2 style="margin-top:24px">מה עוד אפשר לעשות</h2>
+  <p class="lead">הלו״ז משאיר חלונות פנויים — הנה רעיונות שמתאימים אליהם.</p>
+  <blockquote><b>שימו לב:</b> 6.12 ו-8.12 הם חגים לאומיים בספרד ("Puente de diciembre"). העיר מלאה, תורים ארוכים — להזמין מראש כל מה שאפשר. וגם: חנוכה! הנר השלישי עד השישי נופלים בטיול.</blockquote>
+  <div id="ideas"></div>
+</section>
+
+<footer>נבנה עבור רז, אסף ושרון · לו״ז עודכן: 2.12.2026 · ¡Buen viaje!</footer>
+</main>
+
+<nav>
+  <button data-s="plan" class="on"><span class="i">🗓️</span>לו״ז</button>
+  <button data-s="money"><span class="i">💶</span>קופה</button>
+  <button data-s="mem"><span class="i">📸</span>זכרונות</button>
+  <button data-s="talk"><span class="i">🗣️</span>שיחון</button>
+  <button data-s="home"><span class="i">🏠</span>דירה</button>
+  <button data-s="more"><span class="i">✨</span>עוד</button>
+</nav>
+
+<div id="lb" onclick="this.classList.remove('on')"><img id="lbImg" alt=""><div id="lbCap"></div></div>
+<div id="taxi">
+  <button class="btn" onclick="taxi(false)">✕</button>
+  <p>Calle del Príncipe, 11<br>28012 Madrid</p>
+  <small>Cerca de la Plaza de Santa Ana · Limehome</small>
+</div>
+
+<script>
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* ================= DATA ================= */
+const HOME = "Calle+del+Principe+11+Madrid";
+const dir = (dest, mode="walking") => `https://www.google.com/maps/dir/?api=1&origin=${HOME}&destination=${encodeURIComponent(dest)}&travelmode=${mode}`;
+const map = q => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+
+const DAYS = [
+ { date:"2026-12-06", d:"6", w:"א׳", title:"יום ראשון · נחיתה", tag:"חג החוקה 🇪🇸", ev:[
+   {t:"15:05", k:"fly", h:"טיסה UX1302 · Air Europa", where:"נתב״ג טרמינל 3 → Barajas טרמינל 1",
+    li:["המראה 16:05 שעון ישראל, נחיתה 20:30 שעון מדריד","כבודה: מזוודה אחת של 23 ק״ג לכל אחד","לנחות, לאסוף מזוודות, לצאת לתור המוניות"]},
+   {t:"20:30", k:"fly", h:"נחיתה ומונית לדירה", where:"Limehome, Calle del Príncipe 11",
+    li:["מונית רשמית מהטרמינל — תעריף קבוע למרכז","בערך 25–30 דקות נסיעה","צ׳ק-אין דיגיטלי של Limehome — לבדוק את הקוד במייל של רז"],
+    b:[["🧭 מסלול מהשדה", dir("Madrid Barajas Terminal 1","driving")]]},
+   {t:"22:00", k:"free", h:"ערב ראשון — חופשי", where:"Huertas / Plaza de Santa Ana",
+    li:["מדריד אוכלת מאוחר — אפשר בקלות לתפוס טאפאס ב-22:00","Plaza de Santa Ana נמצאת ממש ליד הדירה","לא לשכוח: הדלקת נר שלישי של חנוכה 🕎"]}
+ ]},
+ { date:"2026-12-07", d:"7", w:"ב׳", title:"יום שני · פראדו", ev:[
+   {t:"10:30", k:"food", h:"בראנץ׳ לפני הפראדו", where:"שתי אופציות — מחליטים בבוקר",
+    li:["<b>Zenith</b>, Calle Valverde 28 — בנדיקט, שקשוקה, פנקייקים, מימוזה. לצאת משם עד 11:35","<b>Plenti</b>, Calle Moreto 17 — שתי דקות מכניסת Jerónimos, רוב המנות 4.5–6€. לצאת מהדירה ב-10:15","שניהם בלי הזמנות"],
+    b:[["Zenith", map("Zenith Brunch Calle Valverde 28 Madrid")],["Plenti", map("Plenti Calle Moreto 17 Madrid")]]},
+   {t:"12:15", k:"", h:"מוזיאון הפראדו + סיור מודרך באנגלית", where:"Museo del Prado · כניסת Jerónimos",
+    li:["להיות בכניסה עד 12:00, כניסה 12:15","סיור מודרך 13:00–14:30, מפגש ב-Mostrador de Educación בלובי Jerónimos","הכרטיסים אצל רז במייל (PDF) — מציגים בנייד. אין החזרים"],
+    b:[["🚶 מסלול", dir("Museo del Prado Puerta de Jeronimos Madrid")]]},
+   {t:"14:30", k:"free", h:"צהריים ב-Huertas + פארק רטירו", where:"El Retiro — צמוד לפראדו",
+    li:["ארוחת צהריים באזור Huertas","טיול ברטירו: האגם, Paseo de la Argentina","Palacio de Cristal סגור לשיפוצים"]},
+   {t:"20:30", k:"food", h:"ארוחת ערב · Sala de Despiece", where:"Calle de Alonso Cano 28 · Chamberí",
+    li:["הזמנה ל-3 על שם Raz Mitzna","בר-מטבח עם טאפאס יצירתיים לשיתוף","לצאת ב-19:55 במונית (15 דק׳) או 19:45 במטרו (קו 1 מ-Sol ל-Ríos Rosas)","ביטול חינם עד 6.12 ב-20:30, אחר כך 20€ לאדם"],
+    b:[["🚕 מסלול", dir("Sala de Despiece Calle de Alonso Cano 28 Madrid","driving")],["🚇 מטרו", dir("Sala de Despiece Calle de Alonso Cano 28 Madrid","transit")],["☎️ +34 916 354 681","tel:+34916354681"]]}
+ ]},
+ { date:"2026-12-08", d:"8", w:"ג׳", title:"יום שלישי · ראסטרו ושופינג", tag:"חג Inmaculada 🇪🇸", ev:[
+   {t:"09:30", k:"", h:"שוק הפשפשים El Rastro 🧺", where:"Ribera de Curtidores · La Latina",
+    li:["באים מוקדם — מ-11:30 צפוף מאוד","רבע שעה הליכה דרך Plaza Mayor, או קו 1 מ-Sol ל-Tirso de Molina","⚠️ כייסים: טלפון וארנק בכיס קדמי, תיק סגור"],
+    b:[["🚶 מסלול", dir("Ribera de Curtidores Madrid")]]},
+   {t:"11:00", k:"", h:"שופינג במרכז", where:"Sol → Preciados → Gran Vía",
+    li:["Preciados: Zara, Mango, H&M, Fnac, ובקצה El Corte Inglés (10:00–22:00)","Gran Vía: הפלאגשיפים — Zara הגדולה, Primark, Nike","אם נשאר כוח: Fuencarral וצ׳וקה — מותגים ספרדיים קטנים (חלק סגורים בחג)"],
+    b:[["📍 El Corte Inglés Callao", map("El Corte Ingles Callao Madrid")]]},
+   {t:"18:30", k:"food", h:"וורמוט וטאפאס ב-Cava Baja", where:"La Latina",
+    li:["סיבוב ב-Plaza de la Paja","וורמוט או קאנייה ברחוב Cava Baja / Calle de Toledo","משם 5 דקות הליכה למסעדה"]},
+   {t:"20:00", k:"food", h:"ארוחת ערב · Alto Bardero", where:"Plaza de la Puerta de Moros 4 · La Latina",
+    li:["הזמנה ל-3 על שם Raz Mitzna, באולם","⚠️ השולחן משתחרר 15 דקות אחרי השעה — להגיע בזמן!","מהדירה: 15–20 דק׳ הליכה, לצאת ב-19:35"],
+    b:[["🚶 מסלול", dir("Alto Bardero Plaza de la Puerta de Moros 4 Madrid")],["☎️ +34 911 467 236","tel:+34911467236"]]}
+ ]},
+ { date:"2026-12-09", d:"9", w:"ד׳", title:"יום רביעי · אוכל, אוכל, אוכל", ev:[
+   {t:"11:00", k:"food", h:"סיור קולינרי — פלפלת 🍷", where:"רובע Las Letras",
+    li:["כ-3 שעות, 4 תחנות (אחת מהן שוק מקומי)","בכל תחנה 3–4 מנות + משקאות וקינוח — לא לאכול ארוחת בוקר כבדה","נקודת המפגש המדויקת — באישור ההזמנה מפלפלת"],
+    b:[["פרטי הסיור","https://pilpelet.co/tour/spanish_cuisine/"]]},
+   {t:"14:00", k:"free", h:"אחר הצהריים פנוי", where:"ראו רעיונות בלשונית ✨",
+    li:["זמן טוב לארמון המלכותי, ראינה סופיה או מנוחה בדירה","שקיעה במקדש דבוד בערך ב-17:50"]},
+   {t:"19:45", k:"food", h:"דרינק לפני (אופציונלי)", where:"Calle Goya / Serrano · Salamanca",
+    li:["וורמוט באחד הברים ברחוב Goya","או סיבוב חנויות ב-Serrano"]},
+   {t:"21:00", k:"food", h:"ארוחת ערב · Treze", where:"Calle del General Pardiñas 34 · Salamanca",
+    li:["הזמנה ל-3 על שם Raz Mitzna","מונית 10 דק׳, או מטרו קו 2 מ-Sol ל-Goya + 7 דק׳ הליכה","לצאת ב-20:30"],
+    b:[["🚕 מסלול", dir("Treze Restaurante Calle del General Pardinas 34 Madrid","driving")],["☎️ +34 915 410 717","tel:+34915410717"]]}
+ ]},
+ { date:"2026-12-10", d:"10", w:"ה׳", title:"יום חמישי · חזרה", ev:[
+   {t:"05:45", k:"fly", h:"יציאה לשדה", where:"מונית לטרמינל 1",
+    li:["להזמין מונית מראש מהערב (או Cabify / Uber)","אורזים בערב שלפני","מגיעים לשדה שעתיים וחצי לפני"]},
+   {t:"08:30", k:"fly", h:"טיסה UX1301 · Air Europa", where:"Barajas T1 → נתב״ג T3",
+    li:["נחיתה 14:20 שעון ישראל","רז חוזר בנפרד (14.12)"]}
+ ]}
+];
+
+const PHRASES = {
+ "בסיסי":[
+  ["Hola, buenos días","שלום, בוקר טוב","אוֹלָה, בּוּאֶנוֹס דִיאַס"],
+  ["Buenas noches","ערב טוב / לילה טוב","בּוּאֶנַס נוֹצֶ׳ס"],
+  ["Gracias, muy amable","תודה, נחמד מאוד","גְרַסְיַאס, מוּי אַמַבְּלֶה"],
+  ["Por favor","בבקשה","פּוֹר פַבוֹר"],
+  ["Perdón, ¿habla inglés?","סליחה, אתה מדבר אנגלית?","פֶּרְדוֹן, אַבְּלָה אִינְגְלֶס?"],
+  ["No hablo español","אני לא מדבר ספרדית","נוֹ אַבְּלוֹ אֶסְפַּנְיוֹל"],
+  ["Somos tres hermanos de Israel","אנחנו שלושה אחים מישראל","סוֹמוֹס טְרֶס אֶרְמָנוֹס דֶה יִסְרָאֶל"]
+ ],
+ "מסעדה":[
+  ["Tenemos una reserva a nombre de Raz Mitzna","יש לנו הזמנה על שם רז מצנע","טֶנֶמוֹס אוּנָה רֶסֶרְבָה אָה נוֹמְבְּרֶה דֶה רַז מִיצְנָה"],
+  ["Una mesa para tres, por favor","שולחן לשלושה, בבקשה","אוּנָה מֶסָה פָּרָה טְרֶס"],
+  ["¿Qué nos recomienda?","מה אתה ממליץ לנו?","קֶה נוֹס רֶקוֹמְיֶנְדָה?"],
+  ["Tres vermuts, por favor","שלושה וורמוט, בבקשה","טְרֶס בֶּרְמוּטְס"],
+  ["Una botella de vino tinto de la casa","בקבוק יין אדום של הבית","אוּנָה בּוֹטֶיָה דֶה בִּינוֹ טִינְטוֹ"],
+  ["Para compartir","לחלוק (לשולחן)","פָּרָה קוֹמְפַּרְטִיר"],
+  ["Sin cerdo, por favor","בלי חזיר, בבקשה","סִין סֶרְדוֹ"],
+  ["La cuenta, por favor","החשבון, בבקשה","לָה קוּאֶנְטָה"],
+  ["¿Se puede pagar con tarjeta?","אפשר לשלם בכרטיס?","סֶה פּוּאֶדֶה פָּגָר קוֹן טַרְחֶטָה?"],
+  ["¡Estaba buenísimo!","זה היה מעולה!","אֶסְטָבָּה בּוּאֶנִיסִימוֹ!"]
+ ],
+ "תחבורה":[
+  ["Lléveme a la Calle del Príncipe, once","קח אותי לרחוב פרינסיפה 11","יֶבֶמֶה אָה לָה קַאיֶה דֶל פְּרִינְסִיפֶּה, אוֹנְסֶה"],
+  ["Al aeropuerto, terminal uno, por favor","לשדה התעופה, טרמינל 1","אַל אַאֶרוֹפּוּאֶרְטוֹ, טֶרְמִינַל אוּנוֹ"],
+  ["¿Cuánto cuesta?","כמה זה עולה?","קוּאַנְטוֹ קוּאֶסְטָה?"],
+  ["¿Dónde está el metro?","איפה המטרו?","דוֹנְדֶה אֶסְטָה אֶל מֶטְרוֹ?"],
+  ["¿Está lejos?","זה רחוק?","אֶסְטָה לֶחוֹס?"],
+  ["Pare aquí, por favor","עצור כאן, בבקשה","פָּרֶה אָקִי"]
+ ],
+ "קניות":[
+  ["Solo estoy mirando, gracias","רק מסתכל, תודה","סוֹלוֹ אֶסְטוֹי מִירַנְדוֹ"],
+  ["¿Tiene otra talla?","יש מידה אחרת?","טְיֶנֶה אוֹטְרָה טַאיָה?"],
+  ["¿Hay descuento?","יש הנחה?","אַי דֶסְקוּאֶנְטוֹ?"],
+  ["Me lo llevo","אני לוקח את זה","מֶה לוֹ יֶבוֹ"]
+ ],
+ "עזרה":[
+  ["¿Dónde está el baño?","איפה השירותים?","דוֹנְדֶה אֶסְטָה אֶל בַּנְיוֹ?"],
+  ["Necesito ayuda","אני צריך עזרה","נֶסֶסִיטוֹ אַיוּדָה"],
+  ["Me han robado el móvil","גנבו לי את הטלפון","מֶה אַן רוֹבָּדוֹ אֶל מוֹבִיל"],
+  ["Llame a un médico, por favor","תזמין רופא, בבקשה","יַאמֶה אָה אוּן מֶדִיקוֹ"],
+  ["¿Dónde hay una farmacia?","איפה יש בית מרקחת?","דוֹנְדֶה אַי אוּנָה פַרְמַסְיָה?"]
+ ]
+};
+
+const IDEAS = [
+ ["🕎","חנוכה במדריד","חנוכה נופל בדיוק על הטיול. להביא חנוכייה קטנה ונרות מהארץ ולהדליק בדירה כל ערב.","כל ערב"],
+ ["🎄","שוק חג המולד ב-Plaza Mayor","הדוכנים המסורתיים, אורות, ו-Mercado de San Miguel הצמוד לטאפאס ויין. 10 דקות מהדירה.","ערב ראשון / שלישי"],
+ ["🍫","צ׳ורוס ב-Chocolatería San Ginés","מוסד מ-1894 ליד Sol, פתוח כמעט מסביב לשעון. צ׳ורוס עם שוקולד חם אחרי ארוחת ערב.","אחרי כל ארוחת ערב"],
+ ["👑","הארמון המלכותי + Almudena","אחד הארמונות הגדולים באירופה. בחגים יש תורים — לקנות כרטיס אונליין.","רביעי אחה״צ"],
+ ["🖼️","מוזיאון ראינה סופיה — גרניקה","פיקאסו, דאלי, מירו. בערבים הכניסה בחינם (שעות משתנות — לבדוק באתר).","רביעי אחה״צ"],
+ ["🌅","שקיעה במקדש דבוד","מקדש מצרי אמיתי על גבעה עם התצפית הכי יפה על העיר. שקיעה בסביבות 17:50.","שני / רביעי"],
+ ["⚽","סיור באצטדיון סנטיאגו ברנבאו","אחרי השיפוץ הגדול — אחד האצטדיונים המרשימים בעולם. 15 דק׳ מטרו מ-Sol.","רביעי אחה״צ"],
+ ["💃","הופעת פלמנקו","Corral de la Morería (הכי ותיק), או Cardamomo ליד הדירה. חובה להזמין מראש.","ראשון בלילה / אחרי ארוחה"],
+ ["🍸","גגות: Círculo de Bellas Artes","בר על הגג עם נוף ל-Gran Vía ו-Metrópolis. כניסה בתשלום קטן, שווה כל יורו בשקיעה.","שני אחרי רטירו"],
+ ["🎨","מוזיאון תיסן-בורנמיסה","הקטן מבין ״המשולש״, אבל מכסה 700 שנה של אמנות. ממול לפראדו.","אם עוד יש כוח לאמנות"],
+ ["🛍️","Malasaña בלילה","השכונה האלטרנטיבית — ברים, וינטג׳, אווירה צעירה. ליד Fuencarral.","שלישי אחרי השופינג"],
+ ["🚌","Naviluz — אוטובוס אורות חג","אוטובוס פתוח שעושה סיבוב בין קישוטי חג המולד של העיר. כרטיסים נגמרים מהר בחגים.","ערב חופשי"]
+];
+
+/* ================= TABS ================= */
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="s-"+b.dataset.s));
+  if(b.dataset.s==="more") loadWx();
+  scrollTo({top:0,behavior:"smooth"});
+});
+
+/* ================= COUNTDOWN ================= */
+function madridNow(){ return new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Madrid"})); }
+function madridDate(){ const n=madridNow(); return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0"); }
+(function(){
+  const land=new Date("2026-12-06T20:30:00+01:00"), back=new Date("2026-12-10T08:30:00+01:00"), now=new Date();
+  const el=document.getElementById("count");
+  if(now<land){ const d=Math.round((new Date("2026-12-06")-new Date(madridDate()))/864e5); el.textContent = d<=0 ? "✈️ טסים היום!" : d===1 ? "✈️ טסים מחר!" : `✈️ עוד ${d} ימים`; }
+  else if(now<back){ el.textContent="📍 אנחנו במדריד!"; }
+  else el.textContent="❤️ היה מעולה";
+})();
+
+/* ================= SCHEDULE ================= */
+const today=madridDate();
+let cur = DAYS.findIndex(d=>d.date===today); if(cur<0) cur=0;
+function renderDays(){
+  document.getElementById("days").innerHTML = DAYS.map((d,i)=>
+    `<button class="${i===cur?'on':''} ${d.date===today?'today':''}" onclick="cur=${i};renderDays()"><small>${d.w}</small><b>${d.d}.12</b></button>`).join("");
+  const d=DAYS[cur], nowMin = madridNow().getHours()*60+madridNow().getMinutes();
+  let nowIdx=-1;
+  if(d.date===today) d.ev.forEach((e,i)=>{const [h,m]=e.t.split(":").map(Number); if(h*60+m<=nowMin) nowIdx=i;});
+  document.getElementById("dayview").innerHTML =
+   `<div class="dayhead"><h3>${d.title}</h3>${d.tag?`<span class="pill">${d.tag}</span>`:""}</div>`+
+   d.ev.map((e,i)=>`<div class="ev ${e.k} ${i===nowIdx?'now':''}">
+      <div class="t">${e.t}</div>
+      <div class="body"><h4>${e.h}</h4><div class="where">📍 ${e.where}</div>
+        <ul>${e.li.map(x=>`<li>${x}</li>`).join("")}</ul>
+        ${e.b?`<div class="btns">${e.b.map(([l,u])=>`<a class="btn" target="_blank" rel="noopener" href="${esc(u)}">${l}</a>`).join("")}</div>`:""}
+      </div></div>`).join("");
+}
+renderDays();
+
+/* ================= WEATHER ================= */
+const WMO = c => c===0?["☀️","בהיר"]:c<=2?["🌤️","מעונן חלקית"]:c===3?["☁️","מעונן"]:c<=48?["🌫️","ערפל"]:c<=57?["🌦️","טפטוף"]:c<=67?["🌧️","גשם"]:c<=77?["🌨️","שלג"]:c<=82?["🌧️","ממטרים"]:c<=86?["🌨️","שלג"]:["⛈️","סופה"];
+/* Fallback snapshot if the live forecast can't load */
+const WX_SNAP={updated:"2.12 · 09:50",now:{t:3,feels:1,code:3,wind:8},days:[
+ ["2026-12-02",11,3,10,3],["2026-12-03",10,3,10,3],["2026-12-04",10,3,10,3],["2026-12-05",11,2,10,0],
+ ["2026-12-06",12,2,0,0],["2026-12-07",12,1,0,0],["2026-12-08",11,0,10,2],["2026-12-09",10,-1,5,2]]};
+let wxLoaded=false;
+async function loadWx(){
+  if(wxLoaded) return; wxLoaded=true;
+  try{
+    const u="https://api.open-meteo.com/v1/forecast?latitude=40.4146&longitude=-3.6997&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunset&timezone=Europe%2FMadrid&forecast_days=16";
+    let r;
+    try{ r=await (await fetch(u)).json(); }
+    catch(_){ const S=WX_SNAP; r={snap:S.updated,current:{temperature_2m:S.now.t,apparent_temperature:S.now.feels,weather_code:S.now.code,wind_speed_10m:S.now.wind},
+      daily:{time:S.days.map(d=>d[0]),temperature_2m_max:S.days.map(d=>d[1]),temperature_2m_min:S.days.map(d=>d[2]),precipitation_probability_max:S.days.map(d=>d[3]),weather_code:S.days.map(d=>d[4])}}; }
+    const c=r.current, [ce,cl]=WMO(c.weather_code);
+    document.getElementById("wxnow").innerHTML=`<div class="now-w"><div class="big">${ce}</div><div>
+      <div class="deg">${Math.round(c.temperature_2m)}°</div>
+      <div>${cl} · מרגיש כמו ${Math.round(c.apparent_temperature)}° · רוח ${Math.round(c.wind_speed_10m)} קמ״ש</div>
+      <div style="font-size:13px;color:var(--muted)">${r.snap?`תחזית מעודכנת ל-${r.snap} · לעדכון — לבקש מ-Claude`:"עכשיו במדריד · חי"}</div></div></div>`;
+    const dn=["א׳","ב׳","ג׳","ד׳","ה׳","ו׳","ש׳"];
+    const trip=[], D=r.daily;
+    document.getElementById("wxdays").innerHTML = D.time.map((t,i)=>{
+      const isTrip = t>="2026-12-06" && t<="2026-12-10"; const [e]=WMO(D.weather_code[i]);
+      if(isTrip) trip.push({max:D.temperature_2m_max[i],min:D.temperature_2m_min[i],rain:D.precipitation_probability_max[i]});
+      const dt=new Date(t+"T12:00");
+      return `<div class="wd ${isTrip?'trip':''}"><div class="dn">${dn[dt.getDay()]} ${dt.getDate()}.${dt.getMonth()+1}</div><div class="e">${e}</div>
+        <div class="hi">${Math.round(D.temperature_2m_max[i])}°</div><div class="lo">${Math.round(D.temperature_2m_min[i])}°</div>
+        <div class="rain">💧 ${D.precipitation_probability_max[i]??0}%</div></div>`;}).join("");
+    let tip;
+    if(trip.length){
+      const lo=Math.round(Math.min(...trip.map(x=>x.min))), hi=Math.round(Math.max(...trip.map(x=>x.max))), rain=Math.max(...trip.map(x=>x.rain??0));
+      tip=`<b>מה לארוז:</b> בימי הטיול צפוי בין ${lo}° ל-${hi}°. `+
+        (lo<=4?"הלילות קרים מאוד — מעיל חם, צעיף וכפפות. ":"מעיל טוב לערבים, שכבות ביום. ")+
+        (rain>=40?"יש סיכוי לגשם — מטרייה קטנה בתיק.":"נראה יבש — אבל מטרייה מתקפלת לא תזיק.");
+    } else tip="<b>מה לארוז:</b> מדריד בדצמבר — יבשה ושמשית ביום (10°–12°), קרה מאוד בלילה (1°–4°). מעיל חם, צעיף ונעלי הליכה נוחות.";
+    document.getElementById("wxtip").innerHTML=tip;
+  }catch(e){ wxLoaded=false; document.getElementById("wxnow").textContent="לא הצלחתי לטעון תחזית — בדקו חיבור לאינטרנט."; }
+}
+
+/* ================= SPEECH ================= */
+let voices=[];
+function loadVoices(){ voices=speechSynthesis.getVoices(); }
+if("speechSynthesis" in window){ loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; }
+function say(text, el){
+  if(!text) return;
+  if(!("speechSynthesis" in window)){ return; }
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang="es-ES"; u.rate=parseFloat(document.getElementById("rate").value);
+  const v=voices.find(v=>v.lang==="es-ES") || voices.find(v=>v.lang.startsWith("es"));
+  if(v) u.voice=v;
+  if(el){ el.classList.add("playing"); u.onend=u.onerror=()=>el.classList.remove("playing"); }
+  speechSynthesis.speak(u);
+}
+document.getElementById("rate").oninput=e=>document.getElementById("rateV").textContent=e.target.value;
+document.getElementById("freeTxt").onkeydown=e=>{ if(e.key==="Enter") say(e.target.value); };
+
+/* ================= PHRASEBOOK ================= */
+let cat=Object.keys(PHRASES)[0];
+function renderPhrases(){
+  document.getElementById("cats").innerHTML=Object.keys(PHRASES).map(c=>`<button class="${c===cat?'on':''}" onclick="cat='${c}';renderPhrases()">${c}</button>`).join("");
+  document.getElementById("phrases").innerHTML=PHRASES[cat].map(([es,he,tr],i)=>
+    `<div class="ph" onclick="say(PHRASES[cat][${i}][0],this)"><div class="tx"><div class="es">${es}</div><div class="he">${he}</div><div class="tr">${tr}</div></div><button class="spk" aria-label="השמע">🔊</button></div>`).join("");
+}
+renderPhrases();
+
+/* ================= IDEAS ================= */
+document.getElementById("ideas").innerHTML=IDEAS.map(([em,h,p,s])=>
+  `<div class="card idea"><div class="em">${em}</div><div><h4>${h}</h4><p>${p}</p><div class="slot">🕐 מתי: ${s}</div></div></div>`).join("");
+
+
+/* ================= WORD OF THE DAY ================= */
+const WORDS=[
+ ["¡Vamos!","יאללה, קדימה","בָּמוֹס","¡Vamos, que llegamos tarde!"],
+ ["Madrugada","השעות הקטנות של הלילה","מַדְרוּגָדָה","En Madrid se cena tarde y se sale de madrugada."],
+ ["Sobremesa","הזמן שיושבים ומדברים אחרי האוכל","סוֹבְּרֶמֶסָה","La mejor parte de la comida es la sobremesa."],
+ ["Tapear","לעבור מבר לבר ולאכול טאפאס","טַפֶּאָר","Esta noche vamos a tapear en La Latina."],
+ ["Chulo","מגניב (סלנג מדרידאי)","צ׳וּלוֹ","¡Qué chulo es este sitio!"],
+ ["Hermanos","אחים","אֶרְמָנוֹס","Somos tres hermanos de viaje."],
+ ["Brindis","הרמת כוסית","בְּרִינְדִיס","¡Un brindis por los hermanos!"],
+ ["Guiri","תייר (בחיבה, קצת בעקיצה)","גִירִי","Hoy somos los guiris del Rastro."],
+ ["Merienda","ארוחת ארבע אחה״צ","מֶרְיֶנְדָה","Churros con chocolate para merendar."],
+ ["Vale","אוקיי (המילה הכי מדרידאית)","בָּלֶה","—¿Nos vemos a las ocho? —Vale."]
+];
+(function(){
+  const tripIdx={"2026-12-06":0,"2026-12-07":3,"2026-12-08":4,"2026-12-09":2,"2026-12-10":6};
+  const t=madridDate(); let i=tripIdx[t];
+  if(i===undefined){ i=Math.floor(new Date(t)/864e5)%WORDS.length; }
+  const [w,m,tr,ex]=WORDS[i];
+  document.getElementById("wod").innerHTML=`<div style="flex:1"><div class="lbl">מילת היום</div><div class="w">${w}</div><div class="m">${m} · ${tr}</div><div class="x">${ex}</div></div>
+   <button class="spk" aria-label="השמע" id="wodSpk">🔊</button>`;
+  document.getElementById("wodSpk").onclick=()=>say(w+". "+ex);
+})();
+
+/* ================= SHARED STATE ================= */
+const BROS=["רז","אסף","שרון"];
+let ME=null; try{ ME=localStorage.getItem("me"); }catch(_){}
+if(!BROS.includes(ME)) ME=null;
+function renderMe(){
+  document.querySelectorAll(".meSeg").forEach(s=>{
+    s.innerHTML=BROS.map(b=>`<button type="button" class="${b===ME?'on':''}" data-b="${b}">${b}</button>`).join("");
+    s.querySelectorAll("button").forEach(x=>x.onclick=()=>{ME=x.dataset.b;try{localStorage.setItem("me",ME)}catch(_){};renderMe();renderPayer();});
+  });
+}
+let PAYER=null;
+function renderPayer(){
+  if(!PAYER) PAYER=ME||BROS[0];
+  const s=document.getElementById("payerSeg");
+  s.innerHTML=BROS.map(b=>`<button type="button" class="${b===PAYER?'on':''}" data-b="${b}">${b}</button>`).join("");
+  s.querySelectorAll("button").forEach(x=>x.onclick=()=>{PAYER=x.dataset.b;renderPayer();});
+}
+document.getElementById("splitBox").insertAdjacentHTML("beforeend",BROS.map(b=>`<label><input type="checkbox" value="${b}" checked> ${b}</label>`).join(""));
+renderMe(); renderPayer();
+const fmt=n=>"€"+(Math.round(n*100)/100).toLocaleString("en",{minimumFractionDigits:0,maximumFractionDigits:2});
+const when=ts=>{ try{ return new Date(ts).toLocaleString("he-IL",{timeZone:"Europe/Madrid",day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"}); }catch(_){ return ""; } };
+function needMe(statusEl){ if(ME) return true; statusEl.textContent="קודם בחרו מי אתם למעלה 👆"; return false; }
+
+/* journal day options */
+document.getElementById("jDay").innerHTML=DAYS.map(d=>`<option value="${d.date}">${d.d}.12 · ${d.title}</option>`).join("");
+{ const t=madridDate(); if(DAYS.some(d=>d.date===t)) document.getElementById("jDay").value=t; }
+
+/* ================= BACKEND (Google Apps Script) ================= */
+const API_URL = "__API_URL__";
+let CODE=null; try{ CODE=localStorage.getItem("tripCode"); }catch(_){}
+let EXP=[], JRN=[], PH=[], LIVE=false;
+const st3=msg=>["moneyStatus","jStatus","pStatus"].forEach(id=>document.getElementById(id).textContent=msg);
+async function apiGet(params){ const r=await fetch(API_URL+"?"+new URLSearchParams(params)); return r.json(); }
+async function apiPost(body){ const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...body,code:CODE})}); const j=await r.json(); if(!j.ok) throw new Error(j.error||"error"); return j; }
+
+/* code gate */
+function renderGate(){
+  const need=!CODE;
+  document.querySelectorAll(".gate").forEach(g=>g.style.display=need?"block":"none");
+  document.querySelectorAll(".gated").forEach(g=>g.style.display=need?"none":"");
+}
+document.querySelectorAll(".gateForm").forEach(f=>f.onsubmit=async e=>{
+  e.preventDefault(); const inp=f.querySelector("input"), msg=f.querySelector(".status"); const c=inp.value.trim().toLowerCase();
+  msg.textContent="בודק…";
+  try{ const j=await apiGet({action:"check",code:c}); if(!j.ok){ msg.textContent="קוד שגוי"; return; }
+    CODE=c; try{localStorage.setItem("tripCode",c)}catch(_){}; msg.textContent=""; renderGate(); refresh();
+  }catch(_){ msg.textContent="אין חיבור — נסו שוב"; }
+});
+
+async function refresh(){
+  if(!CODE) return;
+  try{ const j=await apiGet({action:"all",code:CODE});
+    if(!j.ok){ if(j.error==="code"){ CODE=null; try{localStorage.removeItem("tripCode")}catch(_){}; renderGate(); } return; }
+    EXP=j.expenses.map(e=>({...e,amount:parseFloat(e.amount)||0,ts:+e.ts,split:String(e.split||"").split(",").filter(Boolean)})).sort((a,b)=>b.ts-a.ts);
+    JRN=j.journal.map(x=>({...x,ts:+x.ts}));
+    PH=j.photos.map(x=>({...x,ts:+x.ts})).sort((a,b)=>b.ts-a.ts);
+    LIVE=true; st3(""); renderMoney(); renderJournal(); renderPhotos();
+  }catch(_){ st3("אין חיבור כרגע — מציג את מה שנטען לאחרונה"); }
+}
+
+function renderMoney(){
+  const bal={}; BROS.forEach(b=>bal[b]=0); let total=0;
+  EXP.forEach(e=>{ const a=Number(e.amount)||0, sp=(e.split.length?e.split:BROS).filter(x=>BROS.includes(x)); if(!sp.length||!BROS.includes(e.payer)) return;
+    total+=a; bal[e.payer]+=a; sp.forEach(x=>bal[x]-=a/sp.length); });
+  document.getElementById("total").textContent=fmt(total);
+  document.getElementById("bal").innerHTML=BROS.map(b=>{const v=bal[b];return `<div class="${v>0.005?'pos':v<-0.005?'neg':''}"><span>${b}</span><b>${v>0.005?'+':''}${fmt(v)}</b><small style="font-size:11px;color:var(--muted)">${v>0.005?'מגיע לו':v<-0.005?'חייב':'מאוזן'}</small></div>`}).join("");
+  const cr=BROS.filter(b=>bal[b]>0.005).map(b=>[b,bal[b]]), db=BROS.filter(b=>bal[b]<-0.005).map(b=>[b,-bal[b]]), out=[];
+  cr.sort((a,b)=>b[1]-a[1]); db.sort((a,b)=>b[1]-a[1]);
+  let i=0,j=0; while(i<db.length&&j<cr.length){ const x=Math.min(db[i][1],cr[j][1]); out.push(`<li><b>${db[i][0]}</b> מעביר ל<b>${cr[j][0]}</b> <b style="direction:ltr;display:inline-block">${fmt(x)}</b></li>`); db[i][1]-=x; cr[j][1]-=x; if(db[i][1]<0.005)i++; if(cr[j][1]<0.005)j++; }
+  document.getElementById("settle").innerHTML=out.join("")||"<li>הכל מאוזן 👌</li>";
+  document.getElementById("expList").innerHTML=EXP.length?EXP.map(e=>`<div class="exp"><div>${esc(e.what)}<small>${esc(e.payer)} שילם · ${esc(e.split.join(", "))} · ${when(e.ts)}</small></div>
+    <div style="text-align:left"><div class="amt">${fmt(e.amount)}</div><button class="del" data-id="${esc(e.id)}">מחק</button></div></div>`).join(""):'<div class="status">עוד אין הוצאות.</div>';
+  document.querySelectorAll("#expList .del").forEach(b=>b.onclick=async()=>{ if(b.dataset.c){ b.textContent="מוחק…"; try{await apiPost({action:"delExpense",id:b.dataset.id}); await refresh();}catch(_){b.textContent="שגיאה";} } else { b.dataset.c=1; b.textContent="בטוח? לחץ שוב"; setTimeout(()=>{delete b.dataset.c;b.textContent="מחק"},3000);} });
+}
+function renderJournal(){
+  const byDay={}; JRN.forEach(j=>(byDay[j.day]=byDay[j.day]||[]).push(j));
+  document.getElementById("journal").innerHTML = DAYS.filter(d=>byDay[d.date]).map(d=>`<div class="jday"><h4>${d.d}.12 · ${esc(d.title)}</h4>${
+    byDay[d.date].sort((a,b)=>a.ts-b.ts).map(j=>`<div class="jentry"><p>${esc(j.text)}</p><small>— ${esc(j.who)} · ${when(j.ts)}</small></div>`).join("")}</div>`).join("") || '<div class="status">היומן ריק — הערב הראשון שלכם עוד לפניכם.</div>';
+}
+const imgUrl=id=>"https://drive.google.com/thumbnail?id="+encodeURIComponent(id)+"&sz=w1600";
+function renderPhotos(){
+  document.getElementById("photos").innerHTML = PH.filter(p=>/^[\w-]+$/.test(p.fileId)).map(p=>`<div class="photo"><img loading="lazy" referrerpolicy="no-referrer" src="${imgUrl(p.fileId)}" data-cap="${esc((p.caption?p.caption+' · ':'')+p.who)}" alt=""><div>${p.caption?esc(p.caption)+'<br>':''}<small>${esc(p.who)} · ${when(p.ts)}</small></div></div>`).join("") || '<div class="status">עוד אין תמונות.</div>';
+  document.querySelectorAll(".photo img").forEach(im=>im.onclick=()=>{document.getElementById("lbImg").src=im.src;document.getElementById("lbCap").textContent=im.dataset.cap;document.getElementById("lb").classList.add("on");});
+}
+async function shrink(file){
+  const bmp=await createImageBitmap(file); const M=1600, s=Math.min(1,M/Math.max(bmp.width,bmp.height));
+  const c=document.createElement("canvas"); c.width=Math.round(bmp.width*s); c.height=Math.round(bmp.height*s);
+  c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+  return c.toDataURL("image/jpeg",0.82).split(",")[1];
+}
+const noPerm=x=>x&&x.message==="code"?"הקוד לא תקין — היכנסו מחדש":"לא נשמר, נסו שוב";
+
+document.getElementById("expForm").onsubmit=async e=>{
+  e.preventDefault(); const st=document.getElementById("moneyStatus");
+  const amount=parseFloat(document.getElementById("expAmt").value), what=document.getElementById("expWhat").value.trim();
+  const split=[...document.querySelectorAll("#splitBox input:checked")].map(x=>x.value);
+  if(!(amount>0)||!what){ st.textContent="צריך סכום ותיאור"; return; }
+  if(!split.length){ st.textContent="בחרו בין מי מתחלק"; return; }
+  const btn=document.getElementById("expGo"); btn.disabled=true; st.textContent="שומר…";
+  try{ await apiPost({action:"addExpense",amount,what,payer:PAYER,split,by:ME||PAYER});
+    document.getElementById("expAmt").value=""; document.getElementById("expWhat").value=""; await refresh(); st.textContent="✓ נוסף"; setTimeout(()=>st.textContent="",1500);
+  }catch(x){ st.textContent=noPerm(x); }
+  btn.disabled=false;
+};
+document.getElementById("jForm").onsubmit=async e=>{
+  e.preventDefault(); const st=document.getElementById("jStatus"); if(!needMe(st)) return;
+  const text=document.getElementById("jText").value.trim(); if(!text) return;
+  const btn=document.getElementById("jGo"); btn.disabled=true; st.textContent="שומר…";
+  try{ await apiPost({action:"addJournal",day:document.getElementById("jDay").value,text,who:ME});
+    document.getElementById("jText").value=""; await refresh(); st.textContent="✓ נשמר"; setTimeout(()=>st.textContent="",1500);
+  }catch(x){ st.textContent=noPerm(x); }
+  btn.disabled=false;
+};
+document.getElementById("photoIn").onchange=async e=>{
+  const st=document.getElementById("pStatus"); const files=[...e.target.files]; e.target.value="";
+  if(!files.length||!needMe(st)) return;
+  let n=0;
+  for(const f of files){
+    st.textContent=`מעלה ${++n} מתוך ${files.length}…`;
+    try{ const data=await shrink(f); await apiPost({action:"addPhoto",data,mime:"image/jpeg",who:ME,day:madridDate(),caption:""}); }
+    catch(x){ st.textContent="העלאה נכשלה — "+noPerm(x); return; }
+  }
+  await refresh(); st.textContent="✓ הועלה"; setTimeout(()=>st.textContent="",2000);
+};
+
+/* schedule from the sheet (falls back to the built-in copy) */
+async function loadSchedule(){
+  try{ const j=await apiGet({action:"schedule"}); if(!j.ok||!j.schedule.length) return;
+    const by={}, order=[];
+    j.schedule.forEach(r=>{ if(!by[r.date]){ by[r.date]={date:r.date,title:r.day_title,tag:r.day_tag,ev:[]}; order.push(r.date);} 
+      by[r.date].ev.push({t:r.time,k:r.kind,h:r.title,where:r.where,li:String(r.details||"").split("\n").filter(Boolean),
+        b:String(r.links||"").split("\n").map(l=>l.split(" | ")).filter(x=>x.length===2&&/^https?:|^tel:/.test(x[1].trim())).map(x=>[x[0].trim(),x[1].trim()])}); });
+    const wd=["א׳","ב׳","ג׳","ד׳","ה׳","ו׳","ש׳"];
+    const nd=order.sort().map(k=>{ const d=by[k], dt=new Date(k+"T12:00"); d.d=String(dt.getDate()); d.w=wd[dt.getDay()]; d.ev.sort((a,b)=>a.t.localeCompare(b.t)); return d; });
+    DAYS.length=0; nd.forEach(d=>DAYS.push(d));
+    if(cur>=DAYS.length) cur=0; renderDays(); renderJournal();
+    document.getElementById("jDay").innerHTML=DAYS.map(d=>`<option value="${esc(d.date)}">${esc(d.d)}.12 · ${esc(d.title)}</option>`).join("");
+  }catch(_){}
+}
+
+renderGate(); renderMoney(); renderJournal(); renderPhotos();
+if(API_URL.startsWith("https://")){ loadSchedule(); refresh(); setInterval(()=>{ if(!document.hidden) refresh(); },30000); }
+else st3("השרת עוד לא מחובר.");
+
+/* ================= HOME ================= */
+function taxi(on=true){ document.getElementById("taxi").classList.toggle("on",on); }
+function copyAddr(b){ navigator.clipboard?.writeText("Limehome Madrid, Calle del Príncipe 11, 28012 Madrid, Spain").then(()=>{b.textContent="✓ הועתק";setTimeout(()=>b.textContent="📋 העתק",1800)}).catch(()=>{}); }
+</script>
+</body>
+</html>
