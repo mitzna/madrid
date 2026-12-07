@@ -209,11 +209,14 @@ blockquote{border-inline-start:4px solid var(--gold);background:#fff6e6;padding:
 .cur{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);flex-wrap:wrap}
 .rate{font-size:12px;color:var(--muted);margin-top:6px}
 .exp .conv{font-size:12px;color:var(--muted);direction:ltr;text-align:left}
+#offline{display:none;position:sticky;top:0;z-index:30;background:var(--ink);color:#fbf5ec;font-size:13px;text-align:center;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top))}
+#offline.on{display:block}
 footer{color:var(--muted);font-size:12px;text-align:center;padding:12px 0 24px}
 </style>
 </head>
 <body>
 
+<div id="offline"></div>
 <header>
   <div class="wrap">
     <div class="eyebrow">רז · אסף · שרון</div>
@@ -602,14 +605,14 @@ async function loadWx(){
   try{
     const u="https://api.open-meteo.com/v1/forecast?latitude=40.4146&longitude=-3.6997&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunset&timezone=Europe%2FMadrid&forecast_days=16";
     let r;
-    try{ r=await (await fetch(u)).json(); }
-    catch(_){ const S=WX_SNAP; r={snap:S.updated,current:{temperature_2m:S.now.t,apparent_temperature:S.now.feels,weather_code:S.now.code,wind_speed_10m:S.now.wind},
-      daily:{time:S.days.map(d=>d[0]),temperature_2m_max:S.days.map(d=>d[1]),temperature_2m_min:S.days.map(d=>d[2]),precipitation_probability_max:S.days.map(d=>d[3]),weather_code:S.days.map(d=>d[4])}}; }
+    try{ r=await (await fetch(u)).json(); cacheSet("wx",r); }
+    catch(_){ const cw=cacheGet("wx"); if(cw){ r={...cw.v,snap:new Date(cw.t).toLocaleString("he-IL",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"})}; } else { const S=WX_SNAP; r={snap:S.updated,current:{temperature_2m:S.now.t,apparent_temperature:S.now.feels,weather_code:S.now.code,wind_speed_10m:S.now.wind},
+      daily:{time:S.days.map(d=>d[0]),temperature_2m_max:S.days.map(d=>d[1]),temperature_2m_min:S.days.map(d=>d[2]),precipitation_probability_max:S.days.map(d=>d[3]),weather_code:S.days.map(d=>d[4])}}; } }
     const c=r.current, [ce,cl]=WMO(c.weather_code);
     document.getElementById("wxnow").innerHTML=`<div class="now-w"><div>
       <div class="deg">${Math.round(c.temperature_2m)}°</div>
       <div>${cl} · מרגיש כמו ${Math.round(c.apparent_temperature)}° · רוח ${Math.round(c.wind_speed_10m)} קמ״ש</div>
-      <div style="font-size:13px;color:var(--muted)">${r.snap?`תחזית מעודכנת ל-${r.snap} · לעדכון — לבקש מ-Claude`:"עכשיו במדריד · חי"}</div></div></div>`;
+      <div style="font-size:13px;color:var(--muted)">${r.snap?`תחזית שמורה מ-${r.snap} · תתעדכן כשיהיה חיבור`:"עכשיו במדריד · חי"}</div></div></div>`;
     const dn=["א׳","ב׳","ג׳","ד׳","ה׳","ו׳","ש׳"];
     const trip=[], D=r.daily;
     document.getElementById("wxdays").innerHTML = D.time.map((t,i)=>{
@@ -707,7 +710,8 @@ document.getElementById("splitBox").insertAdjacentHTML("beforeend",BROS.map(b=>`
 renderMe(); renderPayer();
 const SYM={EUR:"€",USD:"$",ILS:"₪"};
 const fmtC=(n,c)=>{ const r=Math.round(n*100)/100; return (r<0?"-":"")+(SYM[c]||"€")+Math.abs(r).toLocaleString("en",{minimumFractionDigits:0,maximumFractionDigits:2}); };
-let RATES={EUR:1,USD:1.08,ILS:3.85}, RATE_LIVE=false;
+let RATES={EUR:1,USD:1.08,ILS:3.55}, RATE_LIVE=false;
+{ const cr=(()=>{ try{ return JSON.parse(localStorage.getItem("c_rates")); }catch(_){ return null; } })(); if(cr&&cr.v&&cr.v.ILS) RATES=cr.v; }
 let IN_CUR="EUR", DISP="EUR";
 try{ IN_CUR=localStorage.getItem("inCur")||"EUR"; DISP=localStorage.getItem("dispCur")||"EUR"; }catch(_){}
 const conv=(a,c)=>a/(RATES[c]||1)*(RATES[DISP]||1);
@@ -720,7 +724,7 @@ function renderCurSegs(){
 }
 async function loadRates(){
   const urls=["https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD,ILS","https://api.frankfurter.app/latest?from=EUR&to=USD,ILS"];
-  for(const u of urls){ try{ const j=await (await fetch(u)).json(); if(j&&j.rates&&j.rates.USD&&j.rates.ILS){ RATES={EUR:1,USD:j.rates.USD,ILS:j.rates.ILS}; RATE_LIVE=true; renderCurSegs(); renderMoney(); return; } }catch(_){} }
+  for(const u of urls){ try{ const j=await (await fetch(u)).json(); if(j&&j.rates&&j.rates.USD&&j.rates.ILS){ RATES={EUR:1,USD:j.rates.USD,ILS:j.rates.ILS}; RATE_LIVE=true; cacheSet("rates",RATES); renderCurSegs(); renderMoney(); return; } }catch(_){} }
 }
 const when=ts=>{ try{ return new Date(ts).toLocaleString("he-IL",{timeZone:"Europe/Madrid",day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"}); }catch(_){ return ""; } };
 function needMe(statusEl){ if(ME) return true; statusEl.textContent="קודם בחרו מי אתם למעלה "; return false; }
@@ -728,6 +732,19 @@ function needMe(statusEl){ if(ME) return true; statusEl.textContent="קודם ב
 /* journal day options */
 document.getElementById("jDay").innerHTML=DAYS.map(d=>`<option value="${d.date}">${d.d}.12 · ${d.title}</option>`).join("");
 { const t=madridDate(); if(DAYS.some(d=>d.date===t)) document.getElementById("jDay").value=t; }
+
+/* ================= OFFLINE CACHE ================= */
+const cacheSet=(k,v)=>{ try{ localStorage.setItem("c_"+k,JSON.stringify({t:Date.now(),v})); }catch(_){} };
+const cacheGet=k=>{ try{ return JSON.parse(localStorage.getItem("c_"+k)); }catch(_){ return null; } };
+let OFF_SINCE=null;
+function setOffline(off,t){
+  const el=document.getElementById("offline"); if(!el) return;
+  if(off){ const ts=t||OFF_SINCE; OFF_SINCE=ts; el.textContent="אין חיבור · מציג מידע שמור"+(ts?" מ-"+new Date(ts).toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"}):""); el.classList.add("on"); }
+  else { el.classList.remove("on"); }
+}
+addEventListener("online",()=>{ setOffline(false); if(typeof refresh==="function"){ loadSchedule(); refresh(); } });
+addEventListener("offline",()=>setOffline(true,(cacheGet("all")||cacheGet("schedule")||{}).t));
+if("serviceWorker" in navigator && location.protocol==="https:"){ addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{})); }
 
 /* ================= BACKEND (Google Apps Script) ================= */
 const API_URL = "https://script.google.com/macros/s/AKfycbyWxfuIZyIpt1Ahdd00M4R6FC6aElFKJXirxz2fNtrIUaoOM0T-7l_mZ_tFhdIdF2Q/exec";
@@ -755,13 +772,18 @@ async function refresh(){
   if(!CODE) return;
   try{ const j=await apiGet({action:"all",code:CODE});
     if(!j.ok){ if(j.error==="code"){ CODE=null; try{localStorage.removeItem("tripCode")}catch(_){}; renderGate(); } return; }
+    cacheSet("all",j); applyAll(j); setOffline(false);
+  }catch(_){ const c=cacheGet("all"); if(c&&!LIVE) applyAll(c.v); if(c) setOffline(true,c.t); st3("אין חיבור כרגע — מציג את מה שנשמר לאחרונה"); }
+}
+function applyAll(j){
+  {
     EXP=j.expenses.map(e=>({...e,amount:parseFloat(e.amount)||0,currency:SYM[e.currency]?e.currency:"EUR",ts:+e.ts,split:String(e.split||"").split(",").filter(Boolean)})).sort((a,b)=>b.ts-a.ts);
     HCODES=j.home||[]; renderCodes();
     JRN=j.journal.map(x=>({...x,ts:+x.ts}));
     PH=j.photos.map(x=>({...x,ts:+x.ts})).sort((a,b)=>b.ts-a.ts);
     PL=j.places||[]; renderPlaces();
     const sig=PH.map(p=>p.id).join(); LIVE=true; st3(""); renderMoney(); renderJournal(); if(sig!==window._phSig){ window._phSig=sig; renderPhotos(); }
-  }catch(_){ st3("אין חיבור כרגע — מציג את מה שנטען לאחרונה"); }
+  }
 }
 
 function renderMoney(){
@@ -807,7 +829,7 @@ async function shrink(file){
   }
   throw new Error("big");
 }
-const noPerm=x=>x&&x.message==="code"?"הקוד לא תקין — היכנסו מחדש":"לא נשמר, נסו שוב";
+const noPerm=x=>!navigator.onLine?"אין חיבור — אפשר להוסיף כשתחזור קליטה":(x&&x.message==="code"?"הקוד לא תקין — היכנסו מחדש":"לא נשמר, נסו שוב");
 
 document.getElementById("expForm").onsubmit=async e=>{
   e.preventDefault(); const st=document.getElementById("moneyStatus");
@@ -903,8 +925,13 @@ document.getElementById("plCopy").onclick=async()=>{
 /* schedule from the sheet (falls back to the built-in copy) */
 async function loadSchedule(){
   try{ const j=await apiGet({action:"schedule"}); if(!j.ok||!j.schedule.length) return;
+    cacheSet("schedule",j.schedule); applySchedule(j.schedule);
+  }catch(_){ const c=cacheGet("schedule"); if(c){ applySchedule(c.v); setOffline(true,c.t); } }
+}
+function applySchedule(rows){
+  {
     const by={}, order=[];
-    j.schedule.forEach(r=>{ if(!by[r.date]){ by[r.date]={date:r.date,title:r.day_title,tag:r.day_tag,ev:[]}; order.push(r.date);} 
+    rows.forEach(r=>{ if(!by[r.date]){ by[r.date]={date:r.date,title:r.day_title,tag:r.day_tag,ev:[]}; order.push(r.date);} 
       by[r.date].ev.push({t:r.time,k:r.kind,h:r.title,where:r.where,li:String(r.details||"").split("\n").filter(Boolean),
         b:String(r.links||"").split("\n").map(l=>l.split(" | ")).filter(x=>x.length===2&&/^https?:|^tel:/.test(x[1].trim())).map(x=>[x[0].trim(),x[1].trim()])}); });
     const wd=["א׳","ב׳","ג׳","ד׳","ה׳","ו׳","ש׳"];
@@ -912,10 +939,12 @@ async function loadSchedule(){
     DAYS.length=0; nd.forEach(d=>DAYS.push(d));
     if(cur>=DAYS.length) cur=0; renderDays(); renderJournal();
     document.getElementById("jDay").innerHTML=DAYS.map(d=>`<option value="${esc(d.date)}">${esc(d.d)}.12 · ${esc(d.title)}</option>`).join("");
-  }catch(_){}
+  }
 }
 
 renderGate(); renderCurSegs(); renderMoney(); renderJournal(); renderPhotos(); renderPlaces(); loadRates();
+{ const cs=cacheGet("schedule"); if(cs) try{ applySchedule(cs.v); }catch(_){} const ca=cacheGet("all"); if(ca&&CODE) try{ applyAll(ca.v); LIVE=false; }catch(_){} }
+if(!navigator.onLine) setOffline(true,(cacheGet("all")||cacheGet("schedule")||{}).t);
 if(API_URL.startsWith("https://")){ loadSchedule(); refresh(); setInterval(()=>{ if(!document.hidden) refresh(); },30000); }
 else st3("השרת עוד לא מחובר.");
 
