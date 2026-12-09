@@ -194,6 +194,7 @@ blockquote{border-inline-start:4px solid var(--gold);background:#fff6e6;padding:
 .wod .m{font-size:14px;opacity:.9}
 .wod .x{font-size:13px;opacity:.75;direction:ltr;text-align:right;margin-top:4px}
 .wod .spk{background:var(--gold);color:var(--ink)}
+.wnext{margin-top:10px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer}
 .sub-h{font-size:18px;margin:20px 0 8px}
 
 .pl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -679,24 +680,69 @@ document.getElementById("ideas").innerHTML=IDEAS.map(([em,h,p,s])=>
 /* ================= WORD OF THE DAY ================= */
 const WORDS=[
  ["¡Vamos!","יאללה, קדימה","בָּמוֹס","¡Vamos, que llegamos tarde!"],
- ["Madrugada","השעות הקטנות של הלילה","מַדְרוּגָדָה","En Madrid se cena tarde y se sale de madrugada."],
- ["Sobremesa","הזמן שיושבים ומדברים אחרי האוכל","סוֹבְּרֶמֶסָה","La mejor parte de la comida es la sobremesa."],
  ["Tapear","לעבור מבר לבר ולאכול טאפאס","טַפֶּאָר","Esta noche vamos a tapear en La Latina."],
  ["Chulo","מגניב (סלנג מדרידאי)","צ׳וּלוֹ","¡Qué chulo es este sitio!"],
+ ["Sobremesa","הזמן שיושבים ומדברים אחרי האוכל","סוֹבְּרֶמֶסָה","La mejor parte de la comida es la sobremesa."],
+ ["Vale","אוקיי (המילה הכי מדרידאית)","בָּלֶה","—¿Nos vemos a las ocho? —Vale."],
+ ["Madrugada","השעות הקטנות של הלילה","מַדְרוּגָדָה","En Madrid se cena tarde y se sale de madrugada."],
  ["Hermanos","אחים (גם אחים ואחות — בספרדית זו אותה מילה)","אֶרְמָנוֹס","Somos tres hermanos de viaje."],
  ["Brindis","הרמת כוסית","בְּרִינְדִיס","¡Un brindis por los hermanos!"],
  ["Guiri","תייר (בחיבה, קצת בעקיצה)","גִירִי","Hoy somos los guiris del Rastro."],
  ["Merienda","ארוחת ארבע אחה״צ","מֶרְיֶנְדָה","Churros con chocolate para merendar."],
- ["Vale","אוקיי (המילה הכי מדרידאית)","בָּלֶה","—¿Nos vemos a las ocho? —Vale."]
+ ["Mola","זה מגניב (מהפועל molar)","מוֹלָה","Este bar mola mucho."],
+ ["Guay","אחלה, מעולה","גוּאַי","¡Qué guay el mercado!"],
+ ["Venga","נו, יאללה / טוב, ביי","בֶּנְגָה","Venga, otra ronda y nos vamos."],
+ ["Tío / Tía","אחי / אחותי (פנייה לחבר)","טִיוֹ / טִיָה","Tío, ¿has visto esto?"],
+ ["Quedar","לקבוע להיפגש","קֶדָאר","¿Quedamos en la Puerta del Sol?"],
+ ["Caña","בירה קטנה מהחבית","קַנְיָה","Tres cañas, por favor."],
+ ["Botellín","בקבוק בירה קטן","בּוֹטֶיִין","Un botellín de Mahou bien frío."],
+ ["Barra","הבר (הדלפק)","בָּארָה","Comemos de pie en la barra."],
+ ["Picar","לנשנש","פִּיקָאר","¿Pedimos algo para picar?"],
+ ["Rico","טעים","רִיקוֹ","¡Qué rico está el jamón!"],
+ ["Callejear","לשוטט בין הסמטאות","קַאיֶחֶאָר","Hoy no hay plan: vamos a callejear."],
+ ["Paseo","טיול רגלי רגוע","פַּסֶאוֹ","Un paseo por el Retiro después de comer."],
+ ["Siesta","שנ״צ","סְיֶסְטָה","Después del cocido, siesta obligatoria."],
+ ["Resaca","הנגאובר","רֶסָקָה","Mañana tendremos resaca."],
+ ["Ojalá","הלוואי (מערבית: אם ירצה האל)","אוֹחָלָה","Ojalá volvamos pronto a Madrid."],
+ ["Madrileño","מדרידאי, תושב מדריד","מַדְרִילֶנְיוֹ","Pido como un madrileño: una caña y una tapa."],
+ ["Gato","חתול — כינוי למי שנולד במדריד","גָאטוֹ","Mi abuelo es gato, nació en Lavapiés."],
+ ["Chollo","מציאה","צ׳וֹיוֹ","¡Diez euros! Esto es un chollo."],
+ ["Pasta","כסף (סלנג)","פָּסְטָה","Esta cena nos ha costado una pasta."],
+ ["Currar","לעבוד (סלנג)","קוּרָאר","Esta semana no curramos."],
+ ["Flipar","להשתגע, להתלהב","פְלִיפָּאר","¡Vas a flipar con el Prado!"],
+ ["Mogollón","המון","מוֹגוֹיוֹן","Hay mogollón de gente en Sol."],
+ ["Cotilla","רכלן/ית","קוֹטִיָה","No seas cotilla."],
+ ["Pijo","סנוב, מתנשא","פִּיחוֹ","El barrio de Salamanca es un poco pijo."],
+ ["Terraza","מרפסת/ישיבה בחוץ","טֶרָסָה","Aunque hace frío, nos sentamos en la terraza."],
+ ["Sobrino","אחיין","סוֹבְּרִינוֹ","Un regalo para mi sobrino."],
+ ["Recuerdo","מזכרת (וגם זיכרון)","רֶקוּאֶרְדוֹ","Un recuerdo de Madrid para casa."],
+ ["Despedida","פרידה","דֶסְפֶּדִידָה","La cena de despedida es esta noche."],
+ ["¡Salud!","לחיים!","סָלוּד","¡Salud, hermanos!"],
+ ["Hasta luego","להתראות (גם כשלא נתראה)","אַסְטָה לוּאֶגוֹ","Gracias por todo, ¡hasta luego!"]
 ];
 (function(){
-  const tripIdx={"2026-12-06":0,"2026-12-07":3,"2026-12-08":4,"2026-12-09":2,"2026-12-10":6};
-  const t=madridDate(); let i=tripIdx[t];
-  if(i===undefined){ i=Math.floor(new Date(t)/864e5)%WORDS.length; }
-  const [w,m,tr,ex]=WORDS[i];
-  document.getElementById("wod").innerHTML=`<div style="flex:1"><div class="lbl">מילת היום</div><div class="w">${w}</div><div class="m">${m} · ${tr}</div><div class="x">${ex}</div></div>
-   <button class="spk" aria-label="השמע" id="wodSpk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></button>`;
-  document.getElementById("wodSpk").onclick=()=>say(w+". "+ex);
+  const SPKI='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
+  const t=madridDate();
+  const ld=(k,d)=>{ try{ const v=JSON.parse(localStorage.getItem(k)); return v==null?d:v; }catch(_){ return d; } };
+  const sv=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(_){} };
+  // already shown on 6-9.12
+  let seen=ld("wodSeen",["¡Vamos!","Tapear","Chulo","Sobremesa"]);
+  let cur=ld("wodCur",null);
+  function next(){
+    let un=WORDS.filter(x=>!seen.includes(x[0]));
+    if(!un.length){ seen=[]; un=WORDS.slice(); }
+    const w=un[0]; seen.push(w[0]); sv("wodSeen",seen);
+    cur={d:t,w:w[0]}; sv("wodCur",cur); return w;
+  }
+  function show(w){
+    const [wd,m,tr,ex]=w; const left=WORDS.filter(x=>!seen.includes(x[0])).length;
+    document.getElementById("wod").innerHTML=`<div style="flex:1"><div class="lbl">מילת היום</div><div class="w">${wd}</div><div class="m">${m} · ${tr}</div><div class="x">${ex}</div><button class="wnext" id="wodNext">מילה אחרת${left?` · עוד ${left}`:""}</button></div>
+     <button class="spk" aria-label="השמע" id="wodSpk">${SPKI}</button>`;
+    document.getElementById("wodSpk").onclick=()=>say(wd+". "+ex);
+    document.getElementById("wodNext").onclick=()=>show(next());
+  }
+  const w0=(cur&&cur.d===t&&WORDS.find(x=>x[0]===cur.w))||next();
+  show(w0);
 })();
 
 /* ================= SHARED STATE ================= */
